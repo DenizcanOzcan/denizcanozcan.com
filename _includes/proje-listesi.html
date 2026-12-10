@@ -1,0 +1,21 @@
+{%- comment -%}
+  Projeler sayfasının gövdesi (TR ve EN). Sıra ve kategoriler Türkçe proje dosyalarından (_projeler/) gelir;
+  İngilizce sayfada kart metinleri aynı adlı _projects/ dosyasından alınır.
+{%- endcomment -%}
+{%- include dil.html %}
+    <section>
+      <div class="container">
+        <div class="filters" role="group" aria-label="{{ t.filtrele }}">
+{%- for k in site.data.kategoriler %}
+          <button type="button" class="filter-btn" data-filter="{{ k.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ k.ad[dil] }}</button>
+{%- endfor %}
+        </div>
+        <ol class="project-list">
+{%- assign projeler = site.projeler | sort: "sira" -%}
+{%- for proje in projeler %}
+  {%- if dil == "en" %}{% assign metin = site.projects | where: "slug", proje.slug | first %}{% else %}{% assign metin = proje %}{% endif %}
+{% include proje-karti.html p=proje m=metin %}
+{%- endfor %}
+        </ol>
+      </div>
+    </section>

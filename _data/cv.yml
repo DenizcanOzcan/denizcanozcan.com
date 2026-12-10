@@ -1,13 +1,16 @@
 # CV sayfasındaki kartlar. PDF dosyaları assets/docs/cv/ klasöründedir.
-- baslik: CV
-  bilgi: "Türkçe · 2 sayfa · PDF · 732 KB"
-  dosya: Denizcan_Ozcan_CV_TR.pdf
-- baslik: CV
-  bilgi: "English · 2 pages · PDF · 737 KB"
-  dosya: Denizcan_Ozcan_CV_EN.pdf
-- baslik: Mühendislik Portfolyosu
-  bilgi: "Türkçe · 9 sayfa · PDF · 796 KB"
-  dosya: Denizcan_Ozcan_Portfolyo_TR.pdf
-- baslik: Engineering Portfolio
-  bilgi: "English · 9 pages · PDF · 786 KB"
-  dosya: Denizcan_Ozcan_Portfolio_EN.pdf
+# Her dilin sayfası önce kendi dilindeki belgeleri gösterir; diğer dildekiler altta küçük bağlantı olarak durur.
+tr:
+  - baslik: CV
+    bilgi: "Türkçe · 2 sayfa · PDF · 732 KB"
+    dosya: Denizcan_Ozcan_CV_TR.pdf
+  - baslik: Mühendislik Portfolyosu
+    bilgi: "Türkçe · 9 sayfa · PDF · 796 KB"
+    dosya: Denizcan_Ozcan_Portfolyo_TR.pdf
+en:
+  - baslik: CV
+    bilgi: "English · 2 pages · PDF · 737 KB"
+    dosya: Denizcan_Ozcan_CV_EN.pdf
+  - baslik: Engineering Portfolio
+    bilgi: "English · 9 pages · PDF · 786 KB"
+    dosya: Denizcan_Ozcan_Portfolio_EN.pdf

@@ -1,15 +1,32 @@
+---
+layout: null
+---
+{%- comment -%}
+  Site haritası. Jekyll otomatik üretir: tüm Türkçe ve İngilizce sayfalar, her birinin diğer dildeki karşılığıyla (hreflang).
+  Yeni sayfa eklemek için buraya bir şey yazmaya gerek yoktur; sayfanın front matter'ında "ref" olması yeterlidir.
+{%- endcomment -%}
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://denizcanozcan.com/</loc></url>
-  <url><loc>https://denizcanozcan.com/projeler/</loc></url>
-  <url><loc>https://denizcanozcan.com/hobiler/</loc></url>
-  <url><loc>https://denizcanozcan.com/hobiler/seyahat/</loc></url>
-  <url><loc>https://denizcanozcan.com/cv/</loc></url>
-  <url><loc>https://denizcanozcan.com/projeler/hibrit-roket-motoru/</loc></url>
-  <url><loc>https://denizcanozcan.com/projeler/talay-su-alti-roket/</loc></url>
-  <url><loc>https://denizcanozcan.com/projeler/celikkubbe-hava-savunma/</loc></url>
-  <url><loc>https://denizcanozcan.com/projeler/hava-savunma-2025/</loc></url>
-  <url><loc>https://denizcanozcan.com/projeler/otonom-elektrikli-arac/</loc></url>
-  <url><loc>https://denizcanozcan.com/projeler/orta-irtifa-roket/</loc></url>
-  <url><loc>https://denizcanozcan.com/projeler/dronics-iha/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- assign sayfalar = site.pages | where_exp: "s", "s.ref" -%}
+{%- for s in sayfalar %}
+  {%- assign k = site.pages | where: "ref", s.ref | where_exp: "x", "x.url != s.url" | first %}
+  <url>
+    <loc>{{ site.url }}{{ s.url | replace: "index.html", "" }}</loc>
+{%- if k %}
+    <xhtml:link rel="alternate" hreflang="{{ s.lang }}" href="{{ site.url }}{{ s.url | replace: 'index.html', '' }}"/>
+    <xhtml:link rel="alternate" hreflang="{{ k.lang }}" href="{{ site.url }}{{ k.url | replace: 'index.html', '' }}"/>
+{%- endif %}
+  </url>
+{%- endfor %}
+{%- assign tum_projeler = site.projeler | concat: site.projects -%}
+{%- for s in tum_projeler %}
+  {%- if s.collection == "projeler" %}{% assign k = site.projects | where: "slug", s.slug | first %}{% else %}{% assign k = site.projeler | where: "slug", s.slug | first %}{% endif %}
+  <url>
+    <loc>{{ site.url }}{{ s.url }}</loc>
+{%- if k %}
+    <xhtml:link rel="alternate" hreflang="{{ s.lang }}" href="{{ site.url }}{{ s.url }}"/>
+    <xhtml:link rel="alternate" hreflang="{{ k.lang }}" href="{{ site.url }}{{ k.url }}"/>
+{%- endif %}
+  </url>
+{%- endfor %}
 </urlset>

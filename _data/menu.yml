@@ -1,13 +1,13 @@
-# Üst menüdeki bağlantılar. Sayfalar front matter'daki "menu" değeriyle hangisinin seçili olduğunu belirtir.
+# Üst menüdeki bağlantılar (Türkçe ve İngilizce). Sayfalar front matter'daki "menu" değeriyle hangisinin seçili olduğunu belirtir.
 - id: ana
-  ad: Ana Sayfa
-  url: /
+  ad: { tr: Ana Sayfa, en: Home }
+  url: { tr: /, en: /en/ }
 - id: projeler
-  ad: Projeler
-  url: /projeler/
+  ad: { tr: Projeler, en: Projects }
+  url: { tr: /projeler/, en: /en/projects/ }
 - id: hobiler
-  ad: Hobiler
-  url: /hobiler/
+  ad: { tr: Hobiler, en: Hobbies }
+  url: { tr: /hobiler/, en: /en/hobbies/ }
 - id: cv
-  ad: CV ve Portfolyo
-  url: /cv/
+  ad: { tr: CV ve Portfolyo, en: CV & Portfolio }
+  url: { tr: /cv/, en: /en/cv/ }

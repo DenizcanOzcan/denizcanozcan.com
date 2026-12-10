@@ -1,0 +1,59 @@
+---
+# İngilizce metin. Görseller, PDF'ler, yıl, takım ve sıra _projeler/orta-irtifa-roket.html dosyasından gelir.
+title: Mid-Altitude Rocket
+description: "A rocket with two independent flight computers, carrying a 4 kg payload and designed for a 3,761 m apogee. With our own Zeptus flight board and a C# ground station."
+
+rol: Avionics Software Developer
+sonuc: Finalist
+yarisma: TEKNOFEST 2024 Rocket Competition · Mid Altitude (A2)
+teknolojiler: [Arduino, C++, "C#", LoRa, GPS, Mahony filter, OpenRocket, Ansys]
+
+# Görsel açıklamaları ve rapor adları (dosya adına göre)
+gorsel_alt:
+  roket24-render.webp: Fin and motor section of the rocket
+  roket24-aviyonik-render.webp: Avionics bay
+  roket24-burun.webp: The manufactured nose cone
+rapor_adlari:
+  AERONIST_AtisHazirlikRaporu_2024.pdf: Launch Readiness Report
+  AERONIST_Poster_2024.pdf: Team poster
+  AERONIST_KritikTasarimRaporu_2024.pdf: Critical Design Report (CDR)
+  AERONIST_UcusBenzetimRaporu_2024.pdf: Flight Simulation Report (CDR)
+  AERONIST_TestRaporu_2024.pdf: Test Report
+  AERONIST_KTR_HTEA_2024.pdf: FMEA table (CDR)
+  AERONIST_KTR_KutleButcesi_2024.pdf: Mass budget (CDR)
+  AERONIST_KTR_GereksinimKontrolListesi_2024.pdf: Requirements checklist (CDR)
+  AERONIST_KTR_AtisGunuKontrolListesi_2024.pdf: Launch day checklist (CDR)
+  AERONIST_KTR_RoketButunlestirme_2024.pdf: Rocket integration strategy (CDR)
+  AERONIST_OnTasarimRaporu_2024.pdf: Preliminary Design Report (PDR)
+  AERONIST_OTR_UcusBenzetimRaporu_2024.pdf: Flight Simulation Report (PDR)
+  AERONIST_HTEA_2024.pdf: FMEA table (PDR)
+  AERONIST_OTR_KutleButcesi_2024.pdf: Mass budget (PDR)
+---
+<section>
+  <h2>About the project</h2>
+  <p>In the Mid Altitude category the rocket must reach at least 8,000 ft, carry and deploy a 4 kg payload, and both the rocket and the payload must send their live position to the ground station. As a team we designed, built and ground-tested the rocket, and completed the PDR, CDR and Launch Readiness Report stages. As the payload's scientific mission, we measured the acceleration response of structural parts using strain gauges attached to scaled fins.</p>
+</section>
+<section>
+  <h2>How it works</h2>
+  <ul class="how">
+    <li><b>Dual avionics:</b> There are two independent flight computers: the team-designed Zeptus board (ATmega328PB, BME280, LSM6DSO32) and a commercial EasyMini.</li>
+    <li><b>Recovery algorithm:</b> Liftoff is detected when acceleration exceeds 3 g, and the system waits 7 s so the Mach transition does not affect it. If the tilt calculated with the Mahony filter exceeds 70°, or the altitude drops in 5 consecutive readings, the first separation is triggered; the main parachute is deployed below 500 m.</li>
+    <li><b>Telemetry:</b> Altitude, position, acceleration, angle and temperature data are sent in checksummed packets using a NEO-6M GPS and a LoRa E32 (868 MHz).</li>
+    <li><b>Ground station:</b> A map interface written in C# with GMap.NET.</li>
+    <li><b>Tests:</b> We ran a long-range communication test, an algorithm test in a vacuum chamber and black powder separation tests.</li>
+  </ul>
+</section>
+<section>
+  <h2>Technical specifications</h2>
+  <div class="spec-table-wrap">
+    <table class="spec-table">
+      <tr><th scope="row">Length / diameter</th><td>2205 mm / 112 mm</td></tr>
+      <tr><th scope="row">Liftoff mass</th><td>21.9 kg</td></tr>
+      <tr><th scope="row">Payload</th><td>4.23 kg</td></tr>
+      <tr><th scope="row">Apogee (OpenRocket)</th><td>3,761 m</td></tr>
+      <tr><th scope="row">Maximum velocity</th><td>284 m/s (Mach 0.853)</td></tr>
+      <tr><th scope="row">Stability</th><td>2.13 cal</td></tr>
+      <tr><th scope="row">Parachutes</th><td>Drogue, main and payload</td></tr>
+    </table>
+  </div>
+</section>

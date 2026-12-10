@@ -1,15 +1,21 @@
-{%- comment -%} Projeler sayfasındaki tek kart. Parametre: p (bir proje). Kartta ilk 5 teknoloji gösterilir. {%- endcomment -%}
-        <li class="reveal" data-cat="{{ include.p.kategoriler | join: ' ' }}">
+{%- comment -%}
+  Projeler sayfasındaki tek kart. Parametreler: p (Türkçe proje: görsel, yıl, takım, kategoriler),
+  m (metinlerin alınacağı proje; İngilizce sayfada _projects/ içindeki karşılığı, Türkçede p'nin kendisi).
+  Kartta ilk 5 teknoloji gösterilir.
+{%- endcomment -%}
+{%- assign p = include.p -%}
+{%- assign m = include.m | default: include.p -%}
+        <li class="reveal" data-cat="{{ p.kategoriler | join: ' ' }}">
           <article class="project-card">
-            <a class="card-media" href="{{ include.p.url }}" tabindex="-1" aria-hidden="true">{% include gorsel.html dosya=include.p.kart_gorseli alt="" lazy=true %}</a>
+            <a class="card-media" href="{{ m.url }}" tabindex="-1" aria-hidden="true">{% include gorsel.html dosya=p.kart_gorseli alt="" lazy=true %}</a>
             <div class="card-body">
-              <div class="card-meta"><span class="year">{{ include.p.yil }}</span><span class="team">{{ include.p.kart_takim | default: include.p.takim }}</span></div>
-              <h2><a href="{{ include.p.url }}">{{ include.p.title }}</a></h2>
-              <p class="comp">{{ include.p.yarisma }}</p>
-              <p class="role-line"><span>Rolüm:</span> {{ include.p.kart_rol | default: include.p.rol }} · <span>Sonuç:</span> {{ include.p.sonuc }}</p>
-              <p class="summary">{{ include.p.ozet | default: include.p.description }}</p>
-              <ul class="tags" aria-label="Teknolojiler">{% for t in include.p.teknolojiler limit: 5 %}<li>{{ t }}</li>{% endfor %}</ul>
-              <a class="more" href="{{ include.p.url }}">Projeyi incele →</a>
+              <div class="card-meta"><span class="year">{{ p.yil }}</span><span class="team">{{ m.kart_takim | default: p.kart_takim | default: p.takim }}</span></div>
+              <h2><a href="{{ m.url }}">{{ m.title }}</a></h2>
+              <p class="comp">{{ m.yarisma }}</p>
+              <p class="role-line"><span>{{ t.rolum }}:</span> {{ m.kart_rol | default: m.rol }} · <span>{{ t.sonuc }}:</span> {{ m.sonuc }}</p>
+              <p class="summary">{{ m.ozet | default: m.description }}</p>
+              <ul class="tags" aria-label="{{ t.teknolojiler }}">{% for tk in m.teknolojiler limit: 5 %}<li>{{ tk }}</li>{% endfor %}</ul>
+              <a class="more" href="{{ m.url }}">{{ t.projeyi_incele }}</a>
             </div>
           </article>
         </li>

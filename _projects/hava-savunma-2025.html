@@ -1,0 +1,43 @@
+---
+# İngilizce metin. Görseller, PDF'ler, yıl, takım ve sıra _projeler/hava-savunma-2025.html dosyasından gelir.
+title: Air Defense System
+description: "The first version of a system that detects targets with a camera and YOLO and locks on with a two-axis stepper motor turret. We placed 5th out of 520 teams in the final; I was captain of the software team."
+
+rol: Software Captain
+sonuc: Finalist · 5th out of 520 teams
+yarisma: TEKNOFEST 2025 Air Defense Systems Competition
+teknolojiler: [Python, PyQt, YOLO, STM32, PID, LQR, Kalman]
+
+# Görsel açıklamaları ve rapor adları (dosya adına göre)
+gorsel_alt:
+  hss25-taret.webp: Turret and gear transmission design
+  hss25-kart.webp: Control board PCB design
+rapor_adlari:
+  AeronistSkyPulse_FinalDegerlendirmeSunumu_2025.pdf: Final Evaluation Presentation
+  AeronistSkyPulse_KritikTasarimRaporu_2025.pdf: Critical Design Report (CDR)
+  AeronistSkyPulse_OnTasarimRaporu_2025.pdf: Preliminary Design Report (PDR)
+---
+<section>
+  <h2>About the project</h2>
+  <p>The SkyPulse team's first air defense system. We designed and built a turret that detects and tells apart balloon and shape targets with a camera, rotates on two axes to lock on, and fires. We completed the PDR, CDR and final evaluation presentation stages; this work became the basis of the 2026 ÇELİKKUBBE system.</p>
+</section>
+<section>
+  <h2>How it works</h2>
+  <ul class="how">
+    <li><b>Mechanics:</b> A symmetrically laid out two-axis turret with gear transmission.</li>
+    <li><b>Electronics:</b> Our own main control and controller boards, an STM32F446 and stepper motor drivers.</li>
+    <li><b>Software:</b> A two-layer architecture. The PyQt ground control interface runs image processing and target detection with YOLO; the embedded layer validates commands and drives the stepper motors with PID.</li>
+    <li><b>Control:</b> PID and LQR + Kalman approaches were compared in unit step and tracking scenarios.</li>
+  </ul>
+</section>
+<section>
+  <h2>Technical specifications</h2>
+  <div class="spec-table-wrap">
+    <table class="spec-table">
+      <tr><th scope="row">Microcontroller</th><td>STM32F446</td></tr>
+      <tr><th scope="row">Detection</th><td>YOLO (.pt / .onnx / TensorRT .engine)</td></tr>
+      <tr><th scope="row">Interface</th><td>PyQt ground control station</td></tr>
+      <tr><th scope="row">Stages</th><td>PDR, CDR, final presentation</td></tr>
+    </table>
+  </div>
+</section>

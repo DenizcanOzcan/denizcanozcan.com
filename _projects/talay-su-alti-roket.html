@@ -1,0 +1,44 @@
+---
+# İngilizce metin. Görseller, PDF'ler, yıl, takım ve sıra _projeler/talay-su-alti-roket.html dosyasından gelir.
+title: TALAY Underwater Rocket (Torpedo) Vehicle
+description: "A torpedo vehicle that travels autonomously underwater, opens its nose cone and fires a rocket. The final was held in Gölcük on 20–23 August 2026."
+
+rol: Embedded Software Captain
+sonuc: Finalist
+yarisma: TEKNOFEST 2026 Underwater Rocket Competition · Mavi Vatan
+teknolojiler: [Arduino, C/C++, BNO055, Sensor fusion, Embedded systems, Hydrodynamic analysis]
+
+# Görsel açıklamaları ve rapor adları (dosya adına göre)
+gorsel_alt:
+  talay-render.webp: "Overall view of the vehicle with centers of gravity and pressure"
+  talay-ic.webp: Internal layout of the hull
+rapor_adlari:
+  TALAY_KritikTasarimRaporu_2026.pdf: Critical Design Report (CDR)
+  TALAY_OnTasarimRaporu_2026.pdf: Preliminary Design Report (PDR)
+---
+<section>
+  <h2>About the project</h2>
+  <p>We developed this torpedo vehicle for TEKNOFEST's Mavi Vatan (Blue Homeland) category. It was designed to be fully watertight, travel autonomously, open its nose cone and fire a rocket. Structural and hydrodynamic analyses confirmed that the mechanical design meets the requirements, and the O-ring seals at the joints were sized by calculation. For the nose cone we designed an original mechanism that converts linear motion into rotation.</p>
+</section>
+<section>
+  <h2>How it works</h2>
+  <ul class="how">
+    <li><b>Attitude and position:</b> Data from the IMU (BNO055) and the speed sensor are fused to estimate the vehicle's attitude and position.</li>
+    <li><b>Distance-to-shore estimation:</b> We developed an original algorithm that estimates the vehicle's distance to the shore by matching depth data from the pressure sensor against the bathymetric (isobath) map of the operating area.</li>
+    <li><b>Mission execution:</b> The resulting state estimate is used for stabilization, heading to the target and running the mission steps autonomously.</li>
+    <li><b>Propulsion and power:</b> We selected the propulsion system and calculated the sensors' power needs to define the battery and power distribution architecture.</li>
+    <li><b>Software:</b> We wrote our own libraries for the BNO055 and the OLED display; the ESC, buzzer and yaw/pitch/roll tests were done with separate Arduino sketches.</li>
+  </ul>
+</section>
+<section>
+  <h2>Technical specifications</h2>
+  <div class="spec-table-wrap">
+    <table class="spec-table">
+      <tr><th scope="row">Competition</th><td>Underwater Rocket, Mavi Vatan</td></tr>
+      <tr><th scope="row">Final</th><td>20–23 August 2026, Gölcük</td></tr>
+      <tr><th scope="row">Report stages</th><td>PDR and CDR</td></tr>
+      <tr><th scope="row">IMU</th><td>BNO055 (own library, software I2C)</td></tr>
+      <tr><th scope="row">Analyses</th><td>Structural (von Mises) and hydrodynamic</td></tr>
+    </table>
+  </div>
+</section>

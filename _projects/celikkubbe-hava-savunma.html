@@ -1,0 +1,45 @@
+---
+# İngilizce metin. Görseller, PDF'ler, yıl, takım ve sıra _projeler/celikkubbe-hava-savunma.html dosyasından gelir.
+title: ÇELİKKUBBE Air Defense System
+description: "A system that detects balloons and target shapes with a camera and YOLO, locks on with a two-axis turret and fires with a dual flywheel mechanism."
+
+rol: Computer Vision and Embedded Software
+sonuc: CDR and video stage
+yarisma: TEKNOFEST 2026 ÇELİKKUBBE Air Defense Systems Competition
+teknolojiler: [Python, PyQt, YOLOv12, TensorRT, STM32, PID, PCB design]
+
+# Görsel açıklamaları ve rapor adları (dosya adına göre)
+gorsel_alt:
+  hss26-taret.webp: Two-axis turret design
+  hss26-kart.webp: Main control board
+  hss26-tespit.webp: "Target detection by the model: balloon, F-16, helicopter"
+rapor_adlari:
+  AeronistSkyPulse_KritikTasarimRaporu_2026.pdf: Critical Design Report (CDR)
+  AeronistSkyPulse_OnTasarimRaporu_2026.pdf: Preliminary Design Report (PDR)
+---
+<section>
+  <h2>About the project</h2>
+  <p>Teams are asked to build an air defense system that detects and tells apart the targets in the field (balloons and shapes) with a camera, rotates on the horizontal and vertical axes to lock on, and fires. The system works in manual and autonomous modes and respects the no-fire zone limits and emergency stop rules. For 2026 we improved on our 2025 design, moved the firing mechanism to a dual flywheel and accelerated the model with NVIDIA TensorRT.</p>
+</section>
+<section>
+  <h2>How it works</h2>
+  <ul class="how">
+    <li><b>Mechanics:</b> A symmetrically laid out two-axis turret and a dual flywheel firing mechanism.</li>
+    <li><b>Electronics:</b> A main control board and a controller board designed by the team, an STM32 microcontroller and stepper motor drivers.</li>
+    <li><b>Software (ground station):</b> A PyQt interface runs image processing, target detection with YOLO and the engagement decision.</li>
+    <li><b>Software (embedded):</b> Validates incoming commands and drives the motors with PID.</li>
+    <li><b>Model:</b> YOLOv12 was trained on our own dataset and converted through ONNX to the TensorRT <code>.engine</code> format (FP16).</li>
+  </ul>
+</section>
+<section>
+  <h2>Technical specifications</h2>
+  <div class="spec-table-wrap">
+    <table class="spec-table">
+      <tr><th scope="row">Detection model</th><td>YOLOv12 → ONNX → TensorRT (FP16)</td></tr>
+      <tr><th scope="row">Firing mechanism</th><td>Dual flywheel</td></tr>
+      <tr><th scope="row">Motion</th><td>2 axes, stepper motors + PID</td></tr>
+      <tr><th scope="row">Controller</th><td>STM32</td></tr>
+      <tr><th scope="row">Operating modes</th><td>Manual and autonomous</td></tr>
+    </table>
+  </div>
+</section>

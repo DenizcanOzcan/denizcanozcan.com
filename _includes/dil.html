@@ -1,0 +1,22 @@
+{%- comment -%}
+  Sayfanın dilini ve diğer dildeki karşılığını bulur. Layout'un en başında bir kez çağrılır;
+  atadığı değişkenler (dil, t, diger, diger_url, karsilik) head, header ve sayfa şablonlarında kullanılır.
+  Eşleştirme: sayfalar front matter'daki "ref" değeriyle, projeler dosya adıyla (slug) eşleşir.
+{%- endcomment -%}
+{%- assign dil = page.lang | default: site.lang -%}
+{%- if dil == "en" -%}{%- assign diger = "tr" -%}{%- else -%}{%- assign diger = "en" -%}{%- endif -%}
+{%- assign t = site.data.i18n[dil] -%}
+{%- assign karsilik = nil -%}
+{%- if page.collection == "projeler" -%}
+  {%- assign karsilik = site.projects | where: "slug", page.slug | first -%}
+{%- elsif page.collection == "projects" -%}
+  {%- assign karsilik = site.projeler | where: "slug", page.slug | first -%}
+{%- elsif page.ref -%}
+  {%- assign karsilik = site.pages | where: "ref", page.ref | where: "lang", diger | first -%}
+{%- endif -%}
+{%- if karsilik -%}
+  {%- assign diger_url = karsilik.url -%}
+{%- else -%}
+  {%- assign ana = site.data.menu | where: "id", "ana" | first -%}
+  {%- assign diger_url = ana.url[diger] -%}
+{%- endif -%}

@@ -1,0 +1,22 @@
+# Seyahat sayfası. "gezilen": gezdiğim ülkeler (Türkçe adlarıyla, haritadaki adlarla aynı).
+# "en": ülke adlarının İngilizcesi (Türkçe ad → İngilizce ad); haritadaki ipuçlarında ve listede kullanılır.
+# Yeni ülke eklerken: haritada boyayın, "gezilen" listesine ve "en" tablosuna ekleyin.
+gezilen: [Almanya, Avusturya, Belçika, Bulgaristan, Fransa, Gürcistan, Hırvatistan, Hollanda, İspanya, İsviçre, İtalya, Kuzey Makedonya, Lihtenştayn, Sırbistan, Slovenya, Yunanistan]
+en:
+  Türkiye: Türkiye
+  Almanya: Germany
+  Avusturya: Austria
+  Belçika: Belgium
+  Bulgaristan: Bulgaria
+  Fransa: France
+  Gürcistan: Georgia
+  Hırvatistan: Croatia
+  Hollanda: Netherlands
+  İspanya: Spain
+  İsviçre: Switzerland
+  İtalya: Italy
+  Kuzey Makedonya: North Macedonia
+  Lihtenştayn: Liechtenstein
+  Sırbistan: Serbia
+  Slovenya: Slovenia
+  Yunanistan: Greece

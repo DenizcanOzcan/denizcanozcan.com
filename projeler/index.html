@@ -3,23 +3,7 @@ layout: sayfa
 title: Projeler
 description: "Denizcan Özcan'ın TEKNOFEST projeleri: hibrit roket motoru, su altı roketi, hava savunma sistemi, otonom araç ve İHA."
 menu: projeler
+ref: projeler
 lead: TEKNOFEST yarışmaları için takım arkadaşlarımla tasarlayıp ürettiğimiz sistemler, en yeniden en eskiye.
 ---
-    <section>
-      <div class="container">
-        <div class="filters" role="group" aria-label="Projeleri filtrele">
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Tümü</button>
-          <button type="button" class="filter-btn" data-filter="roket" aria-pressed="false">Roket</button>
-          <button type="button" class="filter-btn" data-filter="gomulu" aria-pressed="false">Gömülü sistemler</button>
-          <button type="button" class="filter-btn" data-filter="goruntu" aria-pressed="false">Görüntü işleme</button>
-          <button type="button" class="filter-btn" data-filter="otonom" aria-pressed="false">Otonom araç</button>
-          <button type="button" class="filter-btn" data-filter="iha" aria-pressed="false">İHA</button>
-        </div>
-        <ol class="project-list">
-{%- assign projeler = site.projeler | sort: "sira" -%}
-{%- for p in projeler %}
-{% include proje-karti.html p=p %}
-{%- endfor %}
-        </ol>
-      </div>
-    </section>
+{% include proje-listesi.html %}

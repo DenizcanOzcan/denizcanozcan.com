@@ -1,0 +1,13 @@
+# Projeler sayfasındaki filtre düğmeleri. "id", projelerin front matter'ındaki "kategoriler" değerleriyle eşleşir.
+- id: all
+  ad: { tr: Tümü, en: All }
+- id: roket
+  ad: { tr: Roket, en: Rockets }
+- id: gomulu
+  ad: { tr: Gömülü sistemler, en: Embedded systems }
+- id: goruntu
+  ad: { tr: Görüntü işleme, en: Computer vision }
+- id: otonom
+  ad: { tr: Otonom araç, en: Autonomous vehicles }
+- id: iha
+  ad: { tr: İHA, en: UAV }
