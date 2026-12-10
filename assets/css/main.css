@@ -218,3 +218,25 @@ main { flex: 1; }
 .btn-ghost:hover { border-color: var(--accent); color: var(--accent); filter: none; }
 .choice-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 900px) { .choice-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Seyahat ---------- */
+.hobby-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .hobby-grid { grid-template-columns: 1fr; } }
+.map-legend { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-bottom: 18px; color: var(--text-muted); font-size: .95rem; }
+.map-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+.sw-home { background: #f0a24b; }
+.sw-vis { background: var(--accent); }
+.sw-none { background: #2a323c; }
+.map-card { margin: 0 0 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+.map-card svg { display: block; width: 100%; height: auto; }
+.map-card path { fill: #2a323c; stroke: var(--surface); stroke-width: .5; stroke-linejoin: round; transition: fill .15s; }
+.map-card path.vis { fill: var(--accent); }
+.map-card path.home { fill: #f0a24b; }
+.map-card path.vis:hover { fill: #9cc5ff; }
+.map-card path.home:hover { fill: #f6bd7b; }
+.map-card figcaption { margin-top: 10px; color: var(--text-muted); font-size: .9rem; }
+.section-title { font-family: var(--font-head); font-size: 1.4rem; margin: 36px 0 16px; display: flex; align-items: center; gap: 10px; }
+.section-title .count { font-size: .9rem; font-weight: 600; color: var(--accent); background: rgba(106,168,255,.12); border-radius: 999px; padding: 2px 10px; }
+.country-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.country-list li { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; font-size: .95rem; }

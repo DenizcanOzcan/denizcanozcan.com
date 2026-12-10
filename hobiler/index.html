@@ -16,9 +16,8 @@
   <meta property="og:url" content="https://denizcanozcan.com/hobiler/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css">
   <link rel="stylesheet" href="../assets/css/main.css">
   <script src="../assets/js/main.js" defer></script>
 </head>
@@ -49,9 +48,11 @@
     </section>
     <section>
       <div class="container">
-        <div class="empty-state reveal">
-          <p class="empty-title">Bu bölüm hazırlanıyor</p>
-          <p>Yakında burada ilgilendiğim şeyleri paylaşacağım.</p>
+        <div class="choice-grid hobby-grid">
+          <a class="choice reveal" href="seyahat/">
+            <span class="label">Seyahat <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <p class="desc">Gezdiğim ülkeler, dünya haritası üzerinde.</p>
+          </a>
         </div>
       </div>
     </section>
