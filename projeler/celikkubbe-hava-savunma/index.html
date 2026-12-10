@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ÇELİKKUBBE Hava Savunma Sistemi · Denizcan Özcan</title>
+  <meta name="description" content="Kamerayla balon ve hedef şekillerini YOLO ile tespit eden, iki eksenli taretiyle hedefe kilitlenip dual flywheel mekanizmasıyla atış yapan sistem.">
+  <meta name="author" content="Denizcan Özcan">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="canonical" href="https://denizcanozcan.com/projeler/celikkubbe-hava-savunma/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Denizcan Özcan">
+  <meta property="og:title" content="ÇELİKKUBBE Hava Savunma Sistemi · Denizcan Özcan">
+  <meta property="og:description" content="Kamerayla balon ve hedef şekillerini YOLO ile tespit eden, iki eksenli taretiyle hedefe kilitlenip dual flywheel mekanizmasıyla atış yapan sistem.">
+  <meta property="og:url" content="https://denizcanozcan.com/projeler/celikkubbe-hava-savunma/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://denizcanozcan.com/assets/img/projeler/hss26-taret.webp">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <script src="../../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../" aria-label="Ana sayfa"><span class="brand-mark" aria-hidden="true">DÖ</span>Denizcan Özcan</a>
+      <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Menüyü aç">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Ana menü">
+        <a href="../../">Ana Sayfa</a>
+        <a href="../../projeler/" aria-current="page">Projeler</a>
+        <a href="../../hobiler/">Hobiler</a>
+        <a href="../../cv/">CV ve Portfolyo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <div class="crumb"><a href="../../">Ana Sayfa</a> / <a href="../">Projeler</a> / ÇELİKKUBBE Hava Savunma Sistemi</div>
+        <h1>ÇELİKKUBBE Hava Savunma Sistemi</h1>
+        <p>Kamerayla balon ve hedef şekillerini YOLO ile tespit eden, iki eksenli taretiyle hedefe kilitlenip dual flywheel mekanizmasıyla atış yapan sistem.</p>
+      </div>
+    </section>
+    <div class="container">
+      <figure class="detail-hero"><img src="../../assets/img/projeler/hss26-taret.webp" alt="İki eksenli taret tasarımı"></figure>
+      <div class="detail-grid">
+        <div>
+          <section>
+            <h2>Proje hakkında</h2>
+            <p>Yarışmada takımlardan, alandaki hedefleri (balonlar ve şekiller) kamera ile tespit edip ayırt eden, yatay ve dikey eksende dönerek hedefe kilitlenen ve atış yapan bir hava savunma sistemi üretmeleri bekleniyor. Sistem manuel ve otonom modlarda çalışıyor; yasak bölge sınırlarına ve acil durdurma kurallarına uyuyor. 2026 sürümünde 2025 tasarımını geliştirerek atış mekanizmasını dual flywheel&#x27;e taşıdık ve modeli NVIDIA TensorRT ile hızlandırdık.</p>
+          </section>
+          <section>
+            <h2>Nasıl çalışıyor</h2>
+            <ul class="how">
+              <li><b>Mekanik:</b> Simetrik yerleşimli iki eksenli taret ve dual flywheel atış mekanizması.</li>
+              <li><b>Elektronik:</b> Takımın tasarladığı ana kontrol kartı ve kumanda kartı, STM32 mikrodenetleyici ve step motor sürücüleri.</li>
+              <li><b>Yazılım (yer istasyonu):</b> PyQt arayüz görüntü işleme, YOLO ile hedef tespiti ve görev kararını yürütür.</li>
+              <li><b>Yazılım (gömülü):</b> Gelen komutları doğrular ve motorları PID ile sürer.</li>
+              <li><b>Model:</b> Kendi veri setimizle YOLOv12 eğitildi, ONNX üzerinden TensorRT <code>.engine</code> formatına (FP16) çevrildi.</li>
+            </ul>
+          </section>
+          <section>
+            <h2>Teknik özellikler</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <tr><th scope="row">Tespit modeli</th><td>YOLOv12 → ONNX → TensorRT (FP16)</td></tr>
+                <tr><th scope="row">Atış mekanizması</th><td>Dual flywheel</td></tr>
+                <tr><th scope="row">Hareket</th><td>2 eksen, step motor + PID</td></tr>
+                <tr><th scope="row">Kontrolcü</th><td>STM32</td></tr>
+                <tr><th scope="row">Çalışma modları</th><td>Manuel ve otonom</td></tr>
+              </table>
+            </div>
+          </section>
+          <section>
+            <h2>Raporlar</h2>
+            <ul class="doc-list">
+              <li class="doc-row">
+                <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="doc-name"><a href="../../assets/docs/raporlar/celikkubbe-hava-savunma/AeronistSkyPulse_KritikTasarimRaporu_2026.pdf" target="_blank" rel="noopener">Kritik Tasarım Raporu (KTR)</a><small>PDF · 2,1 MB</small></span>
+                <a class="doc-dl" href="../../assets/docs/raporlar/celikkubbe-hava-savunma/AeronistSkyPulse_KritikTasarimRaporu_2026.pdf" download aria-label="İndir: Kritik Tasarım Raporu (KTR)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
+              </li>
+              <li class="doc-row">
+                <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="doc-name"><a href="../../assets/docs/raporlar/celikkubbe-hava-savunma/AeronistSkyPulse_OnTasarimRaporu_2026.pdf" target="_blank" rel="noopener">Ön Tasarım Raporu (ÖTR)</a><small>PDF · 1,6 MB</small></span>
+                <a class="doc-dl" href="../../assets/docs/raporlar/celikkubbe-hava-savunma/AeronistSkyPulse_OnTasarimRaporu_2026.pdf" download aria-label="İndir: Ön Tasarım Raporu (ÖTR)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
+              </li>
+            </ul>
+          </section>
+          <section>
+            <h2>Galeri</h2>
+            <div class="gallery">
+              <figure>
+                <button type="button" data-lightbox="../../assets/img/projeler/hss26-taret.webp" aria-label="Büyüt: İki eksenli taret tasarımı"><img src="../../assets/img/projeler/hss26-taret.webp" alt="İki eksenli taret tasarımı" loading="lazy"></button>
+                <figcaption>İki eksenli taret tasarımı</figcaption>
+              </figure>
+              <figure>
+                <button type="button" data-lightbox="../../assets/img/projeler/hss26-kart.webp" aria-label="Büyüt: Ana kontrol kartı"><img src="../../assets/img/projeler/hss26-kart.webp" alt="Ana kontrol kartı" loading="lazy"></button>
+                <figcaption>Ana kontrol kartı</figcaption>
+              </figure>
+              <figure>
+                <button type="button" data-lightbox="../../assets/img/projeler/hss26-tespit.webp" aria-label="Büyüt: Modelin hedef tespiti: balon, F16, helikopter"><img src="../../assets/img/projeler/hss26-tespit.webp" alt="Modelin hedef tespiti: balon, F16, helikopter" loading="lazy"></button>
+                <figcaption>Modelin hedef tespiti: balon, F16, helikopter</figcaption>
+              </figure>
+            </div>
+          </section>
+        </div>
+        <aside class="side-card" aria-label="Proje bilgileri">
+          <h3>Özet</h3>
+          <dl class="kv">
+            <div><dt>Rolüm</dt><dd>Görüntü İşleme ve Gömülü Yazılım</dd></div>
+            <div><dt>Sonuç</dt><dd>KTR ve video aşaması</dd></div>
+            <div><dt>Yıl</dt><dd>2026</dd></div>
+            <div><dt>Takım</dt><dd>Aeronist SkyPulse</dd></div>
+            <div><dt>Yarışma</dt><dd>TEKNOFEST 2026 ÇELİKKUBBE Hava Savunma Sistemleri Yarışması</dd></div>
+          </dl>
+          <h3>Teknolojiler</h3>
+          <ul class="tags"><li>Python</li><li>PyQt</li><li>YOLOv12</li><li>TensorRT</li><li>STM32</li><li>PID</li><li>PCB tasarımı</li></ul>
+        </aside>
+      </div>
+        <nav class="pager" aria-label="Diğer projeler">
+          <a href="../talay-su-alti-roket/"><span class="dir">← daha yeni</span>TALAY Su Altı Roket (Torpido) Aracı</a>
+          <a class="next" href="../hava-savunma-2025/"><span class="dir">daha eski →</span>Hava Savunma Sistemi</a>
+        </nav>
+    </div>
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Görsel önizleme" aria-hidden="true">
+      <button type="button" class="lightbox-close" aria-label="Kapat">×</button>
+      <img alt="">
+      <p></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span id="year">2026</span> Denizcan Özcan</span>
+      <a href="#main">Başa dön ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

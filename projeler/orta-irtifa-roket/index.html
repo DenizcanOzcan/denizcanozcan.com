@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orta İrtifa Roketi · Denizcan Özcan</title>
+  <meta name="description" content="4 kg görev yükü taşıyan, 3.761 m tepe noktasına tasarlanmış, iki bağımsız uçuş bilgisayarlı roket. Özgün uçuş kartımız Zeptus ve C# yer istasyonu ile.">
+  <meta name="author" content="Denizcan Özcan">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="canonical" href="https://denizcanozcan.com/projeler/orta-irtifa-roket/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Denizcan Özcan">
+  <meta property="og:title" content="Orta İrtifa Roketi · Denizcan Özcan">
+  <meta property="og:description" content="4 kg görev yükü taşıyan, 3.761 m tepe noktasına tasarlanmış, iki bağımsız uçuş bilgisayarlı roket. Özgün uçuş kartımız Zeptus ve C# yer istasyonu ile.">
+  <meta property="og:url" content="https://denizcanozcan.com/projeler/orta-irtifa-roket/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://denizcanozcan.com/assets/img/projeler/roket24-render.webp">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <script src="../../assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../../" aria-label="Ana sayfa"><span class="brand-mark" aria-hidden="true">DÖ</span>Denizcan Özcan</a>
+      <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Menüyü aç">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Ana menü">
+        <a href="../../">Ana Sayfa</a>
+        <a href="../../projeler/" aria-current="page">Projeler</a>
+        <a href="../../hobiler/">Hobiler</a>
+        <a href="../../cv/">CV ve Portfolyo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <div class="crumb"><a href="../../">Ana Sayfa</a> / <a href="../">Projeler</a> / Orta İrtifa Roketi</div>
+        <h1>Orta İrtifa Roketi</h1>
+        <p>4 kg görev yükü taşıyan, 3.761 m tepe noktasına tasarlanmış, iki bağımsız uçuş bilgisayarlı roket. Özgün uçuş kartımız Zeptus ve C# yer istasyonu ile.</p>
+      </div>
+    </section>
+    <div class="container">
+      <figure class="detail-hero"><img src="../../assets/img/projeler/roket24-render.webp" alt="Roketin kanatçık ve motor bölümü"></figure>
+      <div class="detail-grid">
+        <div>
+          <section>
+            <h2>Proje hakkında</h2>
+            <p>Orta İrtifa kategorisinde roketin en az 8.000 ft&#x27;e çıkması, 4 kg&#x27;lık görev yükünü taşıyıp ayırması ve roketle görev yükünün yer istasyonuna anlık konum göndermesi gerekiyor. Takım olarak roketi tasarladık, ürettik ve yer testlerinden geçirdik; ÖTR, KTR ve Atış Hazırlık Raporu aşamalarını tamamladık. Görev yükünde bilimsel görev olarak, ölçekli kanatçıklara bağlı strain gauge ile yapısal parçaların ivme tepkisini ölçtük.</p>
+          </section>
+          <section>
+            <h2>Nasıl çalışıyor</h2>
+            <ul class="how">
+              <li><b>Çift aviyonik:</b> Birbirinden bağımsız iki uçuş bilgisayarı var: takımın tasarladığı Zeptus kartı (ATmega328PB, BME280, LSM6DSO32) ve ticari EasyMini.</li>
+              <li><b>Kurtarma algoritması:</b> 3 g'yi aşan ivmeyle kalkış algılanır, Mach geçişinden etkilenmemek için 7 s beklenir. Mahony filtresiyle hesaplanan eğim 70°'yi geçerse veya irtifa art arda 5 ölçümde düşerse 1. ayrılma, 500 m altında ana paraşüt tetiklenir.</li>
+              <li><b>Haberleşme:</b> NEO-6M GPS ve LoRa E32 (868 MHz) ile irtifa, konum, ivme, açı ve sıcaklık verisi checksum'lı paketlerle gönderilir.</li>
+              <li><b>Yer istasyonu:</b> C# ve GMap.NET ile yazılmış harita arayüzü.</li>
+              <li><b>Testler:</b> Uzun mesafe haberleşme testi, vakum kabında algoritma testi ve kara barutlu ayrılma testleri yapıldı.</li>
+            </ul>
+          </section>
+          <section>
+            <h2>Teknik özellikler</h2>
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <tr><th scope="row">Boy / çap</th><td>2205 mm / 112 mm</td></tr>
+                <tr><th scope="row">Kalkış kütlesi</th><td>21,9 kg</td></tr>
+                <tr><th scope="row">Görev yükü</th><td>4,23 kg</td></tr>
+                <tr><th scope="row">Tepe noktası (OpenRocket)</th><td>3.761 m</td></tr>
+                <tr><th scope="row">En yüksek hız</th><td>284 m/s (0,853 Mach)</td></tr>
+                <tr><th scope="row">Stabilite</th><td>2,13 cal</td></tr>
+                <tr><th scope="row">Paraşütler</th><td>Sürüklenme, ana ve görev yükü</td></tr>
+              </table>
+            </div>
+          </section>
+          <section>
+            <h2>Raporlar</h2>
+            <ul class="doc-list">
+              <li class="doc-row">
+                <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="doc-name"><a href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_AtisHazirlikRaporu_2024.pdf" target="_blank" rel="noopener">Atış Hazırlık Raporu (AHR)</a><small>PDF · 10,0 MB</small></span>
+                <a class="doc-dl" href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_AtisHazirlikRaporu_2024.pdf" download aria-label="İndir: Atış Hazırlık Raporu (AHR)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
+              </li>
+              <li class="doc-row">
+                <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="doc-name"><a href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_Poster_2024.pdf" target="_blank" rel="noopener">Takım posteri</a><small>PDF · 8,4 MB</small></span>
+                <a class="doc-dl" href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_Poster_2024.pdf" download aria-label="İndir: Takım posteri"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
+              </li>
+              <li class="doc-row">
+                <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="doc-name"><a href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_KritikTasarimRaporu_2024.pdf" target="_blank" rel="noopener">Kritik Tasarım Raporu (KTR)</a><small>PDF · 6,6 MB</small></span>
+                <a class="doc-dl" href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_KritikTasarimRaporu_2024.pdf" download aria-label="İndir: Kritik Tasarım Raporu (KTR)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
+              </li>
+              <li class="doc-row">
+                <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="doc-name"><a href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_UcusBenzetimRaporu_2024.pdf" target="_blank" rel="noopener">Uçuş Benzetim Raporu (KTR)</a><small>PDF · 2,3 MB</small></span>
+                <a class="doc-dl" href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_UcusBenzetimRaporu_2024.pdf" download aria-label="İndir: Uçuş Benzetim Raporu (KTR)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
+              </li>
+              <li class="doc-row">
+                <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="doc-name"><a href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_TestRaporu_2024.pdf" target="_blank" rel="noopener">Test Raporu</a><small>PDF · 1,0 MB</small></span>
+                <a class="doc-dl" href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_TestRaporu_2024.pdf" download aria-label="İndir: Test Raporu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
+              </li>
+              <li class="doc-row">
+                <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="doc-name"><a href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_KTR_HTEA_2024.pdf" target="_blank" rel="noopener">HTEA tablosu (KTR)</a><small>PDF · 120 KB</small></span>
+                <a class="doc-dl" href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_KTR_HTEA_2024.pdf" download aria-label="İndir: HTEA tablosu (KTR)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
+              </li>
+              <li class="doc-row">
+                <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="doc-name"><a href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_KTR_KutleButcesi_2024.pdf" target="_blank" rel="noopener">Kütle bütçesi (KTR)</a><small>PDF · 135 KB</small></span>
+                <a class="doc-dl" href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_KTR_KutleButcesi_2024.pdf" download aria-label="İndir: Kütle bütçesi (KTR)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
+              </li>
+              <li class="doc-row">
+                <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="doc-name"><a href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_KTR_GereksinimKontrolListesi_2024.pdf" target="_blank" rel="noopener">Gereksinim kontrol listesi (KTR)</a><small>PDF · 250 KB</small></span>
+                <a class="doc-dl" href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_KTR_GereksinimKontrolListesi_2024.pdf" download aria-label="İndir: Gereksinim kontrol listesi (KTR)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
+              </li>
+              <li class="doc-row">
+                <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="doc-name"><a href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_KTR_AtisGunuKontrolListesi_2024.pdf" target="_blank" rel="noopener">Atış günü kontrol listesi (KTR)</a><small>PDF · 95 KB</small></span>
+                <a class="doc-dl" href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_KTR_AtisGunuKontrolListesi_2024.pdf" download aria-label="İndir: Atış günü kontrol listesi (KTR)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
+              </li>
+              <li class="doc-row">
+                <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="doc-name"><a href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_KTR_RoketButunlestirme_2024.pdf" target="_blank" rel="noopener">Roket bütünleştirme stratejisi (KTR)</a><small>PDF · 272 KB</small></span>
+                <a class="doc-dl" href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_KTR_RoketButunlestirme_2024.pdf" download aria-label="İndir: Roket bütünleştirme stratejisi (KTR)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
+              </li>
+              <li class="doc-row">
+                <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="doc-name"><a href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_OnTasarimRaporu_2024.pdf" target="_blank" rel="noopener">Ön Tasarım Raporu (ÖTR)</a><small>PDF · 5,1 MB</small></span>
+                <a class="doc-dl" href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_OnTasarimRaporu_2024.pdf" download aria-label="İndir: Ön Tasarım Raporu (ÖTR)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
+              </li>
+              <li class="doc-row">
+                <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="doc-name"><a href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_OTR_UcusBenzetimRaporu_2024.pdf" target="_blank" rel="noopener">Uçuş Benzetim Raporu (ÖTR)</a><small>PDF · 1,5 MB</small></span>
+                <a class="doc-dl" href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_OTR_UcusBenzetimRaporu_2024.pdf" download aria-label="İndir: Uçuş Benzetim Raporu (ÖTR)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
+              </li>
+              <li class="doc-row">
+                <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="doc-name"><a href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_HTEA_2024.pdf" target="_blank" rel="noopener">HTEA tablosu (ÖTR)</a><small>PDF · 111 KB</small></span>
+                <a class="doc-dl" href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_HTEA_2024.pdf" download aria-label="İndir: HTEA tablosu (ÖTR)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
+              </li>
+              <li class="doc-row">
+                <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+                <span class="doc-name"><a href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_OTR_KutleButcesi_2024.pdf" target="_blank" rel="noopener">Kütle bütçesi (ÖTR)</a><small>PDF · 18 KB</small></span>
+                <a class="doc-dl" href="../../assets/docs/raporlar/orta-irtifa-roket/AERONIST_OTR_KutleButcesi_2024.pdf" download aria-label="İndir: Kütle bütçesi (ÖTR)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
+              </li>
+            </ul>
+          </section>
+          <section>
+            <h2>Galeri</h2>
+            <div class="gallery">
+              <figure>
+                <button type="button" data-lightbox="../../assets/img/projeler/roket24-render.webp" aria-label="Büyüt: Roketin kanatçık ve motor bölümü"><img src="../../assets/img/projeler/roket24-render.webp" alt="Roketin kanatçık ve motor bölümü" loading="lazy"></button>
+                <figcaption>Roketin kanatçık ve motor bölümü</figcaption>
+              </figure>
+              <figure>
+                <button type="button" data-lightbox="../../assets/img/projeler/roket24-aviyonik-render.webp" aria-label="Büyüt: Aviyonik bölmesi"><img src="../../assets/img/projeler/roket24-aviyonik-render.webp" alt="Aviyonik bölmesi" loading="lazy"></button>
+                <figcaption>Aviyonik bölmesi</figcaption>
+              </figure>
+              <figure>
+                <button type="button" data-lightbox="../../assets/img/projeler/roket24-burun.webp" aria-label="Büyüt: Üretilen burun konisi"><img src="../../assets/img/projeler/roket24-burun.webp" alt="Üretilen burun konisi" loading="lazy"></button>
+                <figcaption>Üretilen burun konisi</figcaption>
+              </figure>
+            </div>
+          </section>
+        </div>
+        <aside class="side-card" aria-label="Proje bilgileri">
+          <h3>Özet</h3>
+          <dl class="kv">
+            <div><dt>Rolüm</dt><dd>Aviyonik Yazılım Geliştirici</dd></div>
+            <div><dt>Sonuç</dt><dd>Finalist</dd></div>
+            <div><dt>Yıl</dt><dd>2024</dd></div>
+            <div><dt>Takım</dt><dd>Aeronist Aerospace</dd></div>
+            <div><dt>Yarışma</dt><dd>TEKNOFEST 2024 Roket Yarışması · Orta İrtifa (A2)</dd></div>
+          </dl>
+          <h3>Teknolojiler</h3>
+          <ul class="tags"><li>Arduino</li><li>C++</li><li>C#</li><li>LoRa</li><li>GPS</li><li>Mahony filtresi</li><li>OpenRocket</li><li>Ansys</li></ul>
+        </aside>
+      </div>
+        <nav class="pager" aria-label="Diğer projeler">
+          <a href="../otonom-elektrikli-arac/"><span class="dir">← daha yeni</span>Otonom Elektrikli Araç</a>
+          <a class="next" href="../dronics-iha/"><span class="dir">daha eski →</span>Döner Kanat İHA</a>
+        </nav>
+    </div>
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Görsel önizleme" aria-hidden="true">
+      <button type="button" class="lightbox-close" aria-label="Kapat">×</button>
+      <img alt="">
+      <p></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span id="year">2026</span> Denizcan Özcan</span>
+      <a href="#main">Başa dön ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
