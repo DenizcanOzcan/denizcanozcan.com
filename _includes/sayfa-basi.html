@@ -2,9 +2,10 @@
   Alt sayfaların başlık bandı: yol (breadcrumb), başlık ve kısa açıklama.
   Kullanım: front matter'da title, lead ve isteğe bağlı ust (üst sayfa: ad + url).
 {%- endcomment -%}
+{%- assign ana = site.data.menu | where: "id", "ana" | first -%}
     <section class="page-head">
       <div class="container">
-        <div class="crumb"><a href="/">Ana Sayfa</a> /{% if page.ust %} <a href="{{ page.ust.url }}">{{ page.ust.ad }}</a> /{% endif %} {{ page.title }}</div>
+        <div class="crumb"><a href="{{ ana.url[dil] }}">{{ t.yol_ana }}</a> /{% if page.ust %} <a href="{{ page.ust.url }}">{{ page.ust.ad }}</a> /{% endif %} {{ page.title }}</div>
         <h1>{{ page.title }}</h1>
         <p>{{ page.lead | default: page.description }}</p>
       </div>

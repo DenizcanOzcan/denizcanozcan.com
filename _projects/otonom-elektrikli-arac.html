@@ -1,0 +1,45 @@
+---
+# İngilizce metin. Görseller, PDF'ler, yıl, takım ve sıra _projeler/otonom-elektrikli-arac.html dosyasından gelir.
+title: Autonomous Electric Vehicle
+description: "An electric vehicle built by the team, from the chassis to the battery management board, that autonomously handles lane following, obstacle avoidance, bus stops and parking with ROS 2."
+
+rol: Embedded Software Developer
+sonuc: Finalist
+yarisma: TEKNOFEST 2024 Robotaxi Passenger Autonomous Vehicle Competition · Original Vehicle
+teknolojiler: [ROS 2, Python, YOLOv8, LIDAR, STM32, PCB design, BMS]
+
+# Görsel açıklamaları ve rapor adları (dosya adına göre)
+gorsel_alt:
+  mostra-kabuk.webp: Carbon fiber body design and sensor placement
+  mostra-bms.webp: Battery Management System (BMS) board
+rapor_adlari:
+  MostraOtonom_KTR_2024.pdf: Critical Design Report (CDR)
+  MostraOtonom_TYF_2024.pdf: Technical Qualification Form
+---
+<section>
+  <h2>About the project</h2>
+  <p>In the Original Vehicle category we also designed and built the vehicle itself (chassis, motor, battery, control boards) as a team. It is an electric vehicle with an aluminum chassis and a carbon fiber body that can drive autonomously. On the track it follows lane markings, obeys traffic signs, pulls into the bus stop bay and waits, changes lanes when an obstacle appears and parks at the finish. On the electronics side, the VCS (Vehicle Control System) and BMS (Battery Management System) boards are the team's own designs.</p>
+</section>
+<section>
+  <h2>How it works</h2>
+  <ul class="how">
+    <li><b>Mapping and localization:</b> The track is turned into a 3D point cloud map with LIDAR using the NDT method; the vehicle finds its position by matching live LIDAR data against this map.</li>
+    <li><b>Path planning and control:</b> Waypoints are generated with A*; Pure Pursuit is used for steering and PID for speed.</li>
+    <li><b>Perception:</b> Traffic signs are detected with YOLOv8, and object distances are found with LIDAR-camera fusion.</li>
+    <li><b>VCS board (STM32F407):</b> Receives speed and steering commands from the main computer over UART and drives the motor driver, the steering servo and the brake-by-wire linear actuator. It receives remote Start / Emergency Stop commands over LoRa.</li>
+    <li><b>BMS board (STM32F303):</b> Monitors the battery with five temperature sensors and performs passive cell balancing: fan at 35 °C, warning at 55 °C, power cut at 70 °C. It shuts the system down if smoke is detected.</li>
+  </ul>
+</section>
+<section>
+  <h2>Technical specifications</h2>
+  <div class="spec-table-wrap">
+    <table class="spec-table">
+      <tr><th scope="row">Dimensions</th><td>274 × 142 × 121 cm</td></tr>
+      <tr><th scope="row">Chassis / body</th><td>Aluminum / 3-layer carbon fiber</td></tr>
+      <tr><th scope="row">Drive</th><td>1500 W BLDC hub motor</td></tr>
+      <tr><th scope="row">Battery</th><td>84 V, 28.8 Ah, 180 × 18650 cells (20S9P)</td></tr>
+      <tr><th scope="row">Software</th><td>ROS 2 Humble</td></tr>
+      <tr><th scope="row">Sensors</th><td>Ouster OS1-16 LIDAR, ZED 2, RTK-GNSS, IMU</td></tr>
+    </table>
+  </div>
+</section>

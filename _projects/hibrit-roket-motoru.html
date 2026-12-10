@@ -1,0 +1,46 @@
+---
+# İngilizce metin. Görseller, PDF'ler, yıl, takım ve sıra _projeler/hibrit-roket-motoru.html dosyasından gelir.
+title: N2O / Paraffin Hybrid Rocket Motor
+description: "Before building it, we modelled a nitrous oxide / paraffin hybrid rocket motor end to end in Simulink: tank, injector, combustion chamber and nozzle together."
+
+rol: Simulation (Aeronist Thrustworks)
+sonuc: In progress
+yarisma: TEKNOFEST 2026 Rocket Competition · B2 Hybrid Rocket Motor Development
+teknolojiler: [MATLAB, Simulink, Simscape, NASA CEA, Thermodynamics, "P&ID"]
+
+# Görsel açıklamaları ve rapor adları (dosya adına göre)
+gorsel_alt:
+  hibrit-sim.webp: "Motor simulation results: thrust, pressure, tank temperature and mass flow"
+  hibrit-pid.webp: "P&ID diagram of the filling and test setup"
+rapor_adlari:
+  DolumSistemi_SimulinkSemasi.pdf: Filling system Simulink diagram
+---
+<section>
+  <h2>About the project</h2>
+  <p>In a hybrid rocket motor the fuel is solid and the oxidizer is liquid. The goal of this work was to predict thrust, pressure and burn time by modelling the tank, injector, combustion chamber and nozzle together before building and firing the motor, and then to design the filling and test setup safely. The oxidizer is self-pressurizing N2O, pushed from the tank to the injector by its own vapor pressure; the fuel is a solid grain of 89.5% paraffin, 5% stearic acid, 5% EVA and 0.5% carbon black.</p>
+</section>
+<section>
+  <h2>How it works</h2>
+  <ul class="how">
+    <li><b>Filling:</b> Liquid N2O from the supply cylinder flows through a check valve, a ball valve and a quick disconnect into the flight tank. A nitrogen line is used for purging and pressurization, and excess pressure is vented through relief valves.</li>
+    <li><b>Ignition:</b> When the main valve opens, N2O is sprayed through a 5-hole injector into the combustion chamber and burns on the inner surface of the paraffin grain. As the grain burns, its surface recedes from the inside out (regression).</li>
+    <li><b>Thrust:</b> Hot gases leave through a converging-diverging nozzle and produce thrust. As the tank empties, pressure and thrust drop.</li>
+    <li><b>Measurement:</b> The test stand has two load cells, pressure sensors, four thermocouples and an RTD at the tank outlet.</li>
+    <li><b>Combustion analysis:</b> NASA CEA was used to generate tables of γ, molecular weight and flame temperature for 1–30 bar chamber pressure and an O/F range of 1–10.</li>
+  </ul>
+</section>
+<section>
+  <h2>Technical specifications</h2>
+  <div class="spec-table-wrap">
+    <table class="spec-table">
+      <tr><th scope="row">Peak thrust</th><td>≈ 105 N</td></tr>
+      <tr><th scope="row">Burn time</th><td>≈ 10 s</td></tr>
+      <tr><th scope="row">Target O/F ratio</th><td>6.7</td></tr>
+      <tr><th scope="row">Chamber temperature (CEA)</th><td>3206 K</td></tr>
+      <tr><th scope="row">Specific impulse (sea level)</th><td>≈ 206 s</td></tr>
+      <tr><th scope="row">Nozzle throat / exit diameter</th><td>10.02 mm / 15.3 mm</td></tr>
+      <tr><th scope="row">Oxidizer tank volume</th><td>0.54 L</td></tr>
+      <tr><th scope="row">Tank pressure</th><td>≈ 5.6 MPa → 0</td></tr>
+    </table>
+  </div>
+</section>

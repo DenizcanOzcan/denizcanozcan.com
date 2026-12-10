@@ -1,15 +1,30 @@
-{%- comment -%} Üst menü. Menüye bağlantı eklemek için yalnızca _data/menu.yml dosyasını düzenleyin. {%- endcomment -%}
-  <a class="skip-link" href="#main">İçeriğe geç</a>
+{%- comment -%}
+  Üst menü ve dil seçimi. Menüye bağlantı eklemek için yalnızca _data/menu.yml dosyasını düzenleyin.
+  Dil seçimi düz bir bağlantıdır: JavaScript, çerez veya dış servis kullanmaz; sayfanın diğer dildeki karşılığına gider.
+{%- endcomment -%}
+{%- assign ana = site.data.menu | where: "id", "ana" | first -%}
+  <a class="skip-link" href="#main">{{ t.icerige_gec }}</a>
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="/" aria-label="Ana sayfa"><span class="brand-mark" aria-hidden="true">DÖ</span>{{ site.title }}</a>
-      <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Menüyü aç">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <nav class="nav" id="site-nav" aria-label="Ana menü">
+      <a class="brand" href="{{ ana.url[dil] }}" aria-label="{{ t.ana_sayfa_etiket }}"><span class="brand-mark" aria-hidden="true">DÖ</span>{{ site.title }}</a>
+      <nav class="nav" id="site-nav" aria-label="{{ t.ana_menu }}">
 {%- for oge in site.data.menu %}
-        <a href="{{ oge.url }}"{% if page.menu == oge.id %} aria-current="page"{% endif %}>{{ oge.ad }}</a>
+        <a href="{{ oge.url[dil] }}"{% if page.menu == oge.id %} aria-current="page"{% endif %}>{{ oge.ad[dil] }}</a>
 {%- endfor %}
       </nav>
+      <div class="header-actions">
+        <nav class="lang-switch" aria-label="{{ t.dil_secimi }} / {{ site.data.i18n[diger].dil_secimi }}">
+{%- if dil == "tr" %}
+          <a href="{{ page.url | replace: 'index.html', '' }}" lang="tr" hreflang="tr" aria-current="true">TR</a>
+          <a href="{{ diger_url }}" lang="en" hreflang="en" title="English">EN</a>
+{%- else %}
+          <a href="{{ diger_url }}" lang="tr" hreflang="tr" title="Türkçe">TR</a>
+          <a href="{{ page.url | replace: 'index.html', '' }}" lang="en" hreflang="en" aria-current="true">EN</a>
+{%- endif %}
+        </nav>
+        <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="{{ t.menuyu_ac }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>

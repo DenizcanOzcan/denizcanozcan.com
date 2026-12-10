@@ -1,0 +1,33 @@
+{%- comment -%}
+  Seyahat sayfasının gövdesi (TR ve EN). Ülkeler _data/ulkeler.yml'den gelir.
+  İngilizce sayfada haritadaki ipuçları ve liste İngilizce adlarla, alfabetik sırada gösterilir.
+{%- endcomment -%}
+{%- include dil.html %}
+{%- assign s = t.seyahat -%}
+{%- if dil == "en" -%}{%- assign adlar = site.data.ulkeler.en -%}{%- else -%}{%- assign adlar = nil -%}{%- endif -%}
+{%- capture liste -%}{% for u in site.data.ulkeler.gezilen %}{% if adlar %}{{ adlar[u] | default: u }}{% else %}{{ u }}{% endif %}{% unless forloop.last %}|{% endunless %}{% endfor %}{%- endcapture -%}
+{%- assign liste = liste | split: "|" -%}
+{%- if adlar %}{% assign liste = liste | sort %}{% endif -%}
+    <section>
+      <div class="container">
+        <div class="map-legend reveal">
+          <span><i class="sw sw-home"></i>{{ s.ev }}</span>
+          <span><i class="sw sw-vis"></i>{{ s.gezdigim }}</span>
+          <span><i class="sw sw-none"></i>{{ s.gitmedigim }}</span>
+        </div>
+        <figure class="map-card reveal">
+          {% include harita-dunya.svg adlar=adlar etiket=s.dunya_etiket %}
+          <figcaption>{{ s.dunya }}</figcaption>
+        </figure>
+        <figure class="map-card reveal">
+          {% include harita-avrupa.svg adlar=adlar etiket=s.avrupa_etiket %}
+          <figcaption>{{ s.avrupa }}</figcaption>
+        </figure>
+        <h2 class="section-title reveal">{{ s.gezdigim }} <span class="count">{{ liste.size }}</span></h2>
+        <ul class="country-list reveal">
+{%- for u in liste %}
+            <li>{{ u }}</li>
+{%- endfor %}
+        </ul>
+      </div>
+    </section>

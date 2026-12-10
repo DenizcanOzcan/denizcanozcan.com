@@ -1,11 +1,12 @@
 {%- comment -%}
   Tüm sayfaların <head> bölümü. Sayfa başına değişen değerler front matter'dan gelir:
   title, description, og_image (isteğe bağlı), noindex (isteğe bağlı).
+  Dil değişkenleri (dil, t, karsilik) _includes/dil.html'den gelir.
 {%- endcomment -%}
 {%- if page.title -%}
   {%- capture tam_baslik -%}{{ page.title }} · {{ site.title }}{%- endcapture -%}
 {%- else -%}
-  {%- capture tam_baslik -%}{{ site.title }} · Projeler ve Hobiler{%- endcapture -%}
+  {%- capture tam_baslik -%}{{ site.title }} · {{ t.slogan }}{%- endcapture -%}
 {%- endif -%}
 {%- assign kanonik = page.url | replace: "index.html", "" | prepend: site.url -%}
   <meta charset="UTF-8">
@@ -21,18 +22,30 @@
   <meta name="theme-color" content="#0f1216">
 {%- unless page.noindex %}
   <link rel="canonical" href="{{ kanonik }}">
+{%- if karsilik %}
+  {%- assign karsilik_url = karsilik.url | prepend: site.url %}
+  {%- if dil == "tr" %}{% assign tr_url = kanonik %}{% assign en_url = karsilik_url %}{% else %}{% assign tr_url = karsilik_url %}{% assign en_url = kanonik %}{% endif %}
+  <link rel="alternate" hreflang="tr" href="{{ tr_url }}">
+  <link rel="alternate" hreflang="en" href="{{ en_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ tr_url }}">
+{%- endif %}
 {%- endunless %}
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale" content="{{ t.og_locale }}">
+{%- if karsilik %}
+  <meta property="og:locale:alternate" content="{{ site.data.i18n[diger].og_locale }}">
+{%- endif %}
   <meta property="og:site_name" content="{{ site.title }}">
   <meta property="og:title" content="{{ tam_baslik | escape }}">
   <meta property="og:description" content="{{ page.description | escape }}">
 {%- unless page.noindex %}
   <meta property="og:url" content="{{ kanonik }}">
 {%- endunless %}
-{%- if page.og_image %}
+{%- assign og_gorsel = page.og_image -%}
+{%- if page.collection == "projects" and karsilik %}{% assign og_gorsel = karsilik.og_image %}{% endif %}
+{%- if og_gorsel %}
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:image" content="{{ site.url }}/assets/img/projeler/{{ page.og_image }}">
+  <meta property="og:image" content="{{ site.url }}/assets/img/projeler/{{ og_gorsel }}">
 {%- else %}
   <meta name="twitter:card" content="summary">
 {%- endif %}

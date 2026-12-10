@@ -3,16 +3,29 @@
 
 title: Denizcan Özcan
 url: https://denizcanozcan.com
-lang: tr
+lang: tr   # varsayılan dil; İngilizce sayfalar /en/ altındadır (README: "Dil desteği")
 
 # Her proje _projeler/ klasöründe tek bir dosyadır ve /projeler/<dosya-adı>/ adresinde yayınlanır.
 collections:
   projeler:
     output: true
     permalink: /projeler/:name/
+  # Projelerin İngilizce metinleri. Dosya adı Türkçe projeyle aynıdır; görseller, PDF'ler ve sıra Türkçe dosyadan alınır.
+  projects:
+    output: true
+    permalink: /en/projects/:name/
 
 # Tüm proje sayfaları için ortak değerler (her dosyada tekrar yazmamak için)
 defaults:
+  # Sayfanın dili: /en/ altındakiler İngilizce, diğerleri Türkçe
+  - scope:
+      path: ""
+    values:
+      lang: tr
+  - scope:
+      path: "en"
+    values:
+      lang: en
   - scope:
       path: ""
       type: projeler
@@ -22,6 +35,16 @@ defaults:
       ust:
         ad: Projeler
         url: /projeler/
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: proje
+      menu: projeler
+      lang: en
+      ust:
+        ad: Projects
+        url: /en/projects/
 
 # Sitede yayınlanmayacak dosyalar
 exclude:

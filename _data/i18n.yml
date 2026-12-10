@@ -1,0 +1,86 @@
+# Şablonlardaki sabit yazıların Türkçe (tr) ve İngilizce (en) karşılıkları.
+# Sayfa metinleri burada değil, sayfaların kendisindedir (Türkçe: kök klasörler, İngilizce: en/ ve _projects/).
+tr:
+  slogan: Projeler ve Hobiler
+  og_locale: tr_TR
+  icerige_gec: İçeriğe geç
+  ana_sayfa_etiket: Ana sayfa
+  menuyu_ac: Menüyü aç
+  ana_menu: Ana menü
+  dil_secimi: Dil seçimi
+  basa_don: Başa dön ↑
+  yol_ana: Ana Sayfa
+  raporlar: Raporlar
+  raporlar_notu: ""
+  rapor_dili: ""
+  galeri: Galeri
+  buyut: "Büyüt:"
+  indir: İndir
+  indir_etiket: "İndir:"
+  goruntule: Görüntüle
+  ozet: Özet
+  proje_bilgileri: Proje bilgileri
+  rolum: Rolüm
+  sonuc: Sonuç
+  yil: Yıl
+  takim: Takım
+  yarisma: Yarışma
+  teknolojiler: Teknolojiler
+  diger_projeler: Diğer projeler
+  daha_yeni: "← daha yeni"
+  daha_eski: "daha eski →"
+  gorsel_onizleme: Görsel önizleme
+  kapat: Kapat
+  projeyi_incele: "Projeyi incele →"
+  filtrele: Projeleri filtrele
+  cv_diger_dil: "İngilizce sürümler:"
+  seyahat:
+    ev: Türkiye
+    gezdigim: Gezdiğim ülkeler
+    gitmedigim: Henüz gitmediklerim
+    dunya: Dünya
+    avrupa: "Yakından: Avrupa ve Kafkasya"
+    dunya_etiket: Gezdiğim ülkeleri gösteren dünya haritası
+    avrupa_etiket: Gezdiğim ülkeleri gösteren Avrupa haritası
+en:
+  slogan: Projects and Hobbies
+  og_locale: en_US
+  icerige_gec: Skip to content
+  ana_sayfa_etiket: Home
+  menuyu_ac: Open menu
+  ana_menu: Main menu
+  dil_secimi: Language
+  basa_don: Back to top ↑
+  yol_ana: Home
+  raporlar: Reports
+  raporlar_notu: "These are our TEKNOFEST competition reports, translated from Turkish. Text inside figures and images is still in Turkish."
+  rapor_dili: Turkish
+  galeri: Gallery
+  buyut: "Enlarge:"
+  indir: Download
+  indir_etiket: "Download:"
+  goruntule: View
+  ozet: Summary
+  proje_bilgileri: Project details
+  rolum: My role
+  sonuc: Result
+  yil: Year
+  takim: Team
+  yarisma: Competition
+  teknolojiler: Technologies
+  diger_projeler: Other projects
+  daha_yeni: "← newer"
+  daha_eski: "older →"
+  gorsel_onizleme: Image preview
+  kapat: Close
+  projeyi_incele: "View project →"
+  filtrele: Filter projects
+  cv_diger_dil: "Turkish versions:"
+  seyahat:
+    ev: Türkiye
+    gezdigim: Countries I have visited
+    gitmedigim: Not yet visited
+    dunya: World
+    avrupa: "Close-up: Europe and the Caucasus"
+    dunya_etiket: World map showing the countries I have visited
+    avrupa_etiket: Map of Europe showing the countries I have visited

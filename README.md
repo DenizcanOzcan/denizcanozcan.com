@@ -22,10 +22,15 @@ _includes/
   gorsel.html            Boyutları otomatik eklenen <img>
   harita-*.svg           Seyahat sayfasındaki haritalar
 _data/
-  menu.yml               Üst menüdeki bağlantılar
+  menu.yml               Üst menüdeki bağlantılar (TR ve EN)
+  i18n.yml               Şablonlardaki sabit yazıların Türkçe/İngilizce karşılıkları
+  kategoriler.yml        Projeler sayfasındaki filtre düğmeleri
+  ulkeler.yml            Seyahat sayfasındaki ülkeler ve İngilizce adları
   cv.yml                 CV sayfasındaki PDF kartları
   gorseller.yml          Proje görsellerinin genişlik/yükseklik bilgisi
-_projeler/               Her proje için tek bir dosya (veriler + metin)
+_projeler/               Her proje için tek bir dosya (veriler + Türkçe metin)
+_projects/               Projelerin İngilizce metinleri (dosya adları _projeler/ ile aynı)
+en/                      İngilizce sayfalar
 index.html, projeler/, hobiler/, cv/, 404.html   Sayfaların kendisi
 assets/                  CSS, JS, yazı tipleri, görseller ve PDF'ler (olduğu gibi yayınlanır)
 ```
@@ -41,9 +46,21 @@ Klasör adı `_` ile başlayan dosyalar doğrudan yayınlanmaz; Jekyll onları s
 2. Görsellerin boyutlarını `_data/gorseller.yml` dosyasına ekleyin.
 3. `_projeler/` içindeki bir dosyayı kopyalayıp `_projeler/<proje-adı>.html` olarak kaydedin, üstteki bilgileri ve alttaki metni değiştirin.
 4. `sira` değeriyle listedeki yerini belirleyin (1 = en yeni). Diğer projelerin `sira` değerlerini kaydırın.
-5. `sitemap.xml` dosyasına yeni sayfanın adresini ekleyin.
+5. İngilizce metin için `_projects/<proje-adı>.html` dosyasını ekleyin (aşağıdaki "Dil desteği" bölümüne bakın). Site haritası otomatik güncellenir.
 
 Projeler sayfasındaki kart, sayfadaki "daha yeni / daha eski" bağlantıları ve proje sayfası bu dosyadan otomatik oluşur.
+
+## Dil desteği (Türkçe / İngilizce)
+
+Site iki dillidir. Türkçe sayfalar kök adreslerde (`/`, `/projeler/` ...), İngilizceleri `/en/` altındadır (`/en/`, `/en/projects/`, `/en/hobbies/`, `/en/cv/`). Üst menüdeki **TR | EN** düğmesi, açık olan sayfanın diğer dildeki karşılığına giden düz bir bağlantıdır: JavaScript, çerez, çeviri servisi veya dış istek yoktur. Sayfalarda `hreflang` etiketleri ve iki dilli site haritası otomatik üretilir.
+
+- **Sabit yazılar** (menü, düğmeler, "İndir", "Rolüm" ...): `_data/i18n.yml`, `_data/menu.yml`, `_data/kategoriler.yml`.
+- **Sayfalar:** Türkçe sayfa ile İngilizce karşılığı front matter'daki aynı `ref` değeriyle eşleşir (örn. `cv/index.html` ve `en/cv/index.html` ikisinde de `ref: cv`).
+- **Projeler:** İngilizce metin `_projects/<proje-adı>.html` dosyasındadır; dosya adı Türkçe projeyle (`_projeler/`) aynı olmalıdır. Görseller, PDF'ler, yıl, takım ve sıra Türkçe dosyadan alınır; İngilizce dosyada yalnızca metin, görsel açıklamaları (`gorsel_alt`) ve rapor adları (`rapor_adlari`) bulunur.
+- **PDF'ler:** CV ve portfolyo her dilde kendi dilindeki sürümüyle gösterilir (`_data/cv.yml`). Proje raporları yalnızca Türkçedir; İngilizce sayfalarda "Turkish" olarak işaretlenir.
+- **Seyahat:** Ülke listesi ve İngilizce adlar `_data/ulkeler.yml` dosyasındadır.
+
+Yeni proje eklerken İngilizce sayfa için `_projects/` içine aynı adla bir dosya da ekleyin. `sitemap.xml` artık otomatik üretildiği için elle düzenlenmez.
 
 ## Güvenlik kuralları
 
