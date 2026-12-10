@@ -1,6 +1,7 @@
 /* denizcanozcan.com — ortak betik */
 (function () {
   "use strict";
+  document.documentElement.classList.add("js");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* Mobil menü */
@@ -66,6 +67,10 @@
     });
     closeBtn.addEventListener("click", close);
     lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
-    lb.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    lb.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") close();
+      /* Odak tuzağı: pencere açıkken Tab arkadaki sayfaya geçmesin */
+      if (e.key === "Tab") { e.preventDefault(); closeBtn.focus(); }
+    });
   }
 })();
