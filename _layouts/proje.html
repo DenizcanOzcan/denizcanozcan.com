@@ -1,0 +1,68 @@
+---
+layout: default
+---
+{%- comment -%}
+  Proje detay sayfası. Verilerin tamamı _projeler/<proje>.html dosyasının front matter'ından gelir;
+  dosyanın gövdesi ("Proje hakkında", "Nasıl çalışıyor", "Teknik özellikler") olduğu gibi eklenir.
+{%- endcomment -%}
+{%- assign projeler = site.projeler | sort: "sira" -%}
+{%- assign klasor = page.slug -%}
+{% include sayfa-basi.html %}
+    <div class="container">
+      <figure class="detail-hero">{% include gorsel.html dosya=page.kapak.dosya alt=page.kapak.alt %}</figure>
+      <div class="detail-grid">
+        <div>
+{{ content }}
+          <section>
+            <h2>Raporlar</h2>
+            <ul class="doc-list">
+{%- for rapor in page.raporlar %}
+{% include rapor.html rapor=rapor klasor=klasor %}
+{%- endfor %}
+            </ul>
+          </section>
+          <section>
+            <h2>Galeri</h2>
+            <div class="gallery">
+{%- for g in page.galeri %}
+              <figure>
+                <button type="button" data-lightbox="/assets/img/projeler/{{ g.dosya }}" aria-label="Büyüt: {{ g.alt | escape }}">{% include gorsel.html dosya=g.dosya alt=g.alt lazy=true %}</button>
+                <figcaption>{{ g.alt }}</figcaption>
+              </figure>
+{%- endfor %}
+            </div>
+          </section>
+        </div>
+        <aside class="side-card" aria-label="Proje bilgileri">
+          <h3>Özet</h3>
+          <dl class="kv">
+            <div><dt>Rolüm</dt><dd>{{ page.rol }}</dd></div>
+            <div><dt>Sonuç</dt><dd>{{ page.sonuc }}</dd></div>
+            <div><dt>Yıl</dt><dd>{{ page.yil }}</dd></div>
+            <div><dt>Takım</dt><dd>{{ page.takim }}</dd></div>
+            <div><dt>Yarışma</dt><dd>{{ page.yarisma }}</dd></div>
+          </dl>
+          <h3>Teknolojiler</h3>
+          <ul class="tags">{% for t in page.teknolojiler %}<li>{{ t }}</li>{% endfor %}</ul>
+        </aside>
+      </div>
+      <nav class="pager" aria-label="Diğer projeler">
+{%- for p in projeler %}
+  {%- if p.url == page.url %}
+    {%- assign onceki = forloop.index0 | minus: 1 -%}
+    {%- assign sonraki = forloop.index0 | plus: 1 -%}
+    {%- if onceki >= 0 %}
+        <a href="{{ projeler[onceki].url }}"><span class="dir">← daha yeni</span>{{ projeler[onceki].title }}</a>
+    {%- endif %}
+    {%- if sonraki < projeler.size %}
+        <a class="next" href="{{ projeler[sonraki].url }}"><span class="dir">daha eski →</span>{{ projeler[sonraki].title }}</a>
+    {%- endif %}
+  {%- endif %}
+{%- endfor %}
+      </nav>
+    </div>
+    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Görsel önizleme" aria-hidden="true">
+      <button type="button" class="lightbox-close" aria-label="Kapat">×</button>
+      <img alt="">
+      <p></p>
+    </div>

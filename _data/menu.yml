@@ -1,0 +1,13 @@
+# Üst menüdeki bağlantılar. Sayfalar front matter'daki "menu" değeriyle hangisinin seçili olduğunu belirtir.
+- id: ana
+  ad: Ana Sayfa
+  url: /
+- id: projeler
+  ad: Projeler
+  url: /projeler/
+- id: hobiler
+  ad: Hobiler
+  url: /hobiler/
+- id: cv
+  ad: CV ve Portfolyo
+  url: /cv/

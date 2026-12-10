@@ -1,0 +1,65 @@
+---
+title: ÇELİKKUBBE Hava Savunma Sistemi
+description: "Kamerayla balon ve hedef şekillerini YOLO ile tespit eden, iki eksenli taretiyle hedefe kilitlenip dual flywheel mekanizmasıyla atış yapan sistem."
+
+# Projeler sayfasındaki sıra (1 = en yeni)
+sira: 3
+kategoriler: [goruntu, gomulu]
+
+rol: Görüntü İşleme ve Gömülü Yazılım
+sonuc: KTR ve video aşaması
+yil: 2026
+takim: Aeronist SkyPulse
+yarisma: TEKNOFEST 2026 ÇELİKKUBBE Hava Savunma Sistemleri Yarışması
+teknolojiler: [Python, PyQt, YOLOv12, TensorRT, STM32, PID, PCB tasarımı]
+
+# Görseller assets/img/projeler/ klasöründedir
+kapak:
+  dosya: hss26-taret.webp
+  alt: İki eksenli taret tasarımı
+kart_gorseli: hss26-taret.webp
+og_image: hss26-taret.webp
+
+# PDF dosyaları assets/docs/raporlar/celikkubbe-hava-savunma/ klasöründedir
+raporlar:
+  - ad: Kritik Tasarım Raporu (KTR)
+    dosya: AeronistSkyPulse_KritikTasarimRaporu_2026.pdf
+    boyut: "2,1 MB"
+  - ad: Ön Tasarım Raporu (ÖTR)
+    dosya: AeronistSkyPulse_OnTasarimRaporu_2026.pdf
+    boyut: "1,6 MB"
+
+galeri:
+  - dosya: hss26-taret.webp
+    alt: İki eksenli taret tasarımı
+  - dosya: hss26-kart.webp
+    alt: Ana kontrol kartı
+  - dosya: hss26-tespit.webp
+    alt: "Modelin hedef tespiti: balon, F16, helikopter"
+---
+<section>
+  <h2>Proje hakkında</h2>
+  <p>Yarışmada takımlardan, alandaki hedefleri (balonlar ve şekiller) kamera ile tespit edip ayırt eden, yatay ve dikey eksende dönerek hedefe kilitlenen ve atış yapan bir hava savunma sistemi üretmeleri bekleniyor. Sistem manuel ve otonom modlarda çalışıyor; yasak bölge sınırlarına ve acil durdurma kurallarına uyuyor. 2026 sürümünde 2025 tasarımını geliştirerek atış mekanizmasını dual flywheel&#x27;e taşıdık ve modeli NVIDIA TensorRT ile hızlandırdık.</p>
+</section>
+<section>
+  <h2>Nasıl çalışıyor</h2>
+  <ul class="how">
+    <li><b>Mekanik:</b> Simetrik yerleşimli iki eksenli taret ve dual flywheel atış mekanizması.</li>
+    <li><b>Elektronik:</b> Takımın tasarladığı ana kontrol kartı ve kumanda kartı, STM32 mikrodenetleyici ve step motor sürücüleri.</li>
+    <li><b>Yazılım (yer istasyonu):</b> PyQt arayüz görüntü işleme, YOLO ile hedef tespiti ve görev kararını yürütür.</li>
+    <li><b>Yazılım (gömülü):</b> Gelen komutları doğrular ve motorları PID ile sürer.</li>
+    <li><b>Model:</b> Kendi veri setimizle YOLOv12 eğitildi, ONNX üzerinden TensorRT <code>.engine</code> formatına (FP16) çevrildi.</li>
+  </ul>
+</section>
+<section>
+  <h2>Teknik özellikler</h2>
+  <div class="spec-table-wrap">
+    <table class="spec-table">
+      <tr><th scope="row">Tespit modeli</th><td>YOLOv12 → ONNX → TensorRT (FP16)</td></tr>
+      <tr><th scope="row">Atış mekanizması</th><td>Dual flywheel</td></tr>
+      <tr><th scope="row">Hareket</th><td>2 eksen, step motor + PID</td></tr>
+      <tr><th scope="row">Kontrolcü</th><td>STM32</td></tr>
+      <tr><th scope="row">Çalışma modları</th><td>Manuel ve otonom</td></tr>
+    </table>
+  </div>
+</section>

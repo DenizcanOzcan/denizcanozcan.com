@@ -1,53 +1,10 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projeler · Denizcan Özcan</title>
-  <meta name="description" content="Denizcan Özcan&#x27;ın TEKNOFEST projeleri: hibrit roket motoru, su altı roketi, hava savunma sistemi, otonom araç ve İHA.">
-  <meta name="author" content="Denizcan Özcan">
-  <meta name="theme-color" content="#0b0f14">
-  <link rel="canonical" href="https://denizcanozcan.com/projeler/">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="tr_TR">
-  <meta property="og:site_name" content="Denizcan Özcan">
-  <meta property="og:title" content="Projeler · Denizcan Özcan">
-  <meta property="og:description" content="Denizcan Özcan&#x27;ın TEKNOFEST projeleri: hibrit roket motoru, su altı roketi, hava savunma sistemi, otonom araç ve İHA.">
-  <meta property="og:url" content="https://denizcanozcan.com/projeler/">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/fonts.css">
-  <link rel="stylesheet" href="../assets/css/main.css">
-  <script src="../assets/js/main.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">İçeriğe geç</a>
-  <header class="site-header">
-    <div class="container">
-      <a class="brand" href="../" aria-label="Ana sayfa"><span class="brand-mark" aria-hidden="true">DÖ</span>Denizcan Özcan</a>
-      <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Menüyü aç">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <nav class="nav" id="site-nav" aria-label="Ana menü">
-        <a href="../">Ana Sayfa</a>
-        <a href="../projeler/" aria-current="page">Projeler</a>
-        <a href="../hobiler/">Hobiler</a>
-        <a href="../cv/">CV ve Portfolyo</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="page-head">
-      <div class="container">
-        <div class="crumb"><a href="../">Ana Sayfa</a> / Projeler</div>
-        <h1>Projeler</h1>
-        <p>TEKNOFEST yarışmaları için takım arkadaşlarımla tasarlayıp ürettiğimiz sistemler, en yeniden en eskiye.</p>
-      </div>
-    </section>
+---
+layout: sayfa
+title: Projeler
+description: "Denizcan Özcan'ın TEKNOFEST projeleri: hibrit roket motoru, su altı roketi, hava savunma sistemi, otonom araç ve İHA."
+menu: projeler
+lead: TEKNOFEST yarışmaları için takım arkadaşlarımla tasarlayıp ürettiğimiz sistemler, en yeniden en eskiye.
+---
     <section>
       <div class="container">
         <div class="filters" role="group" aria-label="Projeleri filtrele">
@@ -59,114 +16,10 @@
           <button type="button" class="filter-btn" data-filter="iha" aria-pressed="false">İHA</button>
         </div>
         <ol class="project-list">
-        <li class="reveal" data-cat="roket">
-          <article class="project-card">
-            <a class="card-media" href="hibrit-roket-motoru/" tabindex="-1" aria-hidden="true"><img src="../assets/img/projeler/hibrit-sim.webp" alt="" loading="lazy"></a>
-            <div class="card-body">
-              <div class="card-meta"><span class="year">2026</span><span class="team">Aeronist</span></div>
-              <h2><a href="hibrit-roket-motoru/">N2O / Parafin Hibrit Roket Motoru</a></h2>
-              <p class="comp">TEKNOFEST 2026 Roket Yarışması · B2 Hibrit Yakıtlı Roket Motoru Geliştirilmesi</p>
-              <p class="role-line"><span>Rolüm:</span> Simülasyon (Aeronist Thrustworks) · <span>Sonuç:</span> Devam ediyor</p>
-              <p class="summary">Azot protoksit oksitleyicili, parafin yakıtlı bir hibrit roket motorunu üretmeden önce Simulink&#x27;te uçtan uca modelledik: tank, enjektör, yanma odası ve lüle birlikte.</p>
-              <ul class="tags" aria-label="Teknolojiler"><li>MATLAB</li><li>Simulink</li><li>Simscape</li><li>NASA CEA</li><li>Termodinamik</li></ul>
-              <a class="more" href="hibrit-roket-motoru/">Projeyi incele →</a>
-            </div>
-          </article>
-        </li>
-        <li class="reveal" data-cat="roket gomulu">
-          <article class="project-card">
-            <a class="card-media" href="talay-su-alti-roket/" tabindex="-1" aria-hidden="true"><img src="../assets/img/projeler/talay-render.webp" alt="" loading="lazy"></a>
-            <div class="card-body">
-              <div class="card-meta"><span class="year">2026</span><span class="team">TALAY</span></div>
-              <h2><a href="talay-su-alti-roket/">TALAY Su Altı Roket (Torpido) Aracı</a></h2>
-              <p class="comp">TEKNOFEST 2026 Su Altı Roket Yarışması · Mavi Vatan</p>
-              <p class="role-line"><span>Rolüm:</span> Gömülü Yazılım Kaptanı · <span>Sonuç:</span> Finalist</p>
-              <p class="summary">Su altında otonom seyreden, burun konisini açıp roket ateşleyen bir torpido aracı. Final 20–23 Ağustos 2026&#x27;da Gölcük&#x27;teydi.</p>
-              <ul class="tags" aria-label="Teknolojiler"><li>Arduino</li><li>C/C++</li><li>BNO055</li><li>Sensör füzyonu</li><li>Gömülü sistemler</li></ul>
-              <a class="more" href="talay-su-alti-roket/">Projeyi incele →</a>
-            </div>
-          </article>
-        </li>
-        <li class="reveal" data-cat="goruntu gomulu">
-          <article class="project-card">
-            <a class="card-media" href="celikkubbe-hava-savunma/" tabindex="-1" aria-hidden="true"><img src="../assets/img/projeler/hss26-taret.webp" alt="" loading="lazy"></a>
-            <div class="card-body">
-              <div class="card-meta"><span class="year">2026</span><span class="team">Aeronist SkyPulse</span></div>
-              <h2><a href="celikkubbe-hava-savunma/">ÇELİKKUBBE Hava Savunma Sistemi</a></h2>
-              <p class="comp">TEKNOFEST 2026 ÇELİKKUBBE Hava Savunma Sistemleri Yarışması</p>
-              <p class="role-line"><span>Rolüm:</span> Görüntü İşleme ve Gömülü Yazılım · <span>Sonuç:</span> KTR ve video aşaması</p>
-              <p class="summary">Kamerayla balon ve hedef şekillerini YOLO ile tespit eden, iki eksenli taretiyle hedefe kilitlenip dual flywheel mekanizmasıyla atış yapan sistem.</p>
-              <ul class="tags" aria-label="Teknolojiler"><li>Python</li><li>PyQt</li><li>YOLOv12</li><li>TensorRT</li><li>STM32</li></ul>
-              <a class="more" href="celikkubbe-hava-savunma/">Projeyi incele →</a>
-            </div>
-          </article>
-        </li>
-        <li class="reveal" data-cat="goruntu gomulu">
-          <article class="project-card">
-            <a class="card-media" href="hava-savunma-2025/" tabindex="-1" aria-hidden="true"><img src="../assets/img/projeler/hss25-taret.webp" alt="" loading="lazy"></a>
-            <div class="card-body">
-              <div class="card-meta"><span class="year">2025</span><span class="team">Aeronist SkyPulse</span></div>
-              <h2><a href="hava-savunma-2025/">Hava Savunma Sistemi</a></h2>
-              <p class="comp">TEKNOFEST 2025 Hava Savunma Sistemleri Yarışması</p>
-              <p class="role-line"><span>Rolüm:</span> Yazılım Kaptanı · <span>Sonuç:</span> Finalist · 520 takım arasında 5.</p>
-              <p class="summary">Hedefleri kamera ve YOLO ile tespit eden, iki eksenli step motorlu taretle kilitlenen sistemin ilk sürümü. Finalde 520 takım arasında 5. olduk; yazılım ekibinin kaptanıydım.</p>
-              <ul class="tags" aria-label="Teknolojiler"><li>Python</li><li>PyQt</li><li>YOLO</li><li>STM32</li><li>PID</li></ul>
-              <a class="more" href="hava-savunma-2025/">Projeyi incele →</a>
-            </div>
-          </article>
-        </li>
-        <li class="reveal" data-cat="otonom goruntu gomulu">
-          <article class="project-card">
-            <a class="card-media" href="otonom-elektrikli-arac/" tabindex="-1" aria-hidden="true"><img src="../assets/img/projeler/mostra-kabuk.webp" alt="" loading="lazy"></a>
-            <div class="card-body">
-              <div class="card-meta"><span class="year">2024</span><span class="team">Mostra-Otonom</span></div>
-              <h2><a href="otonom-elektrikli-arac/">Otonom Elektrikli Araç</a></h2>
-              <p class="comp">TEKNOFEST 2024 Robotaksi-Binek Otonom Araç Yarışması · Özgün Araç</p>
-              <p class="role-line"><span>Rolüm:</span> Gömülü Yazılım Geliştirici · <span>Sonuç:</span> Finalist</p>
-              <p class="summary">Şasisinden batarya yönetim kartına kadar takımca üretilen, ROS 2 ile şerit takibi, engelden kaçma, durak ve park görevlerini otonom yapan elektrikli araç.</p>
-              <ul class="tags" aria-label="Teknolojiler"><li>ROS 2</li><li>Python</li><li>YOLOv8</li><li>LIDAR</li><li>STM32</li></ul>
-              <a class="more" href="otonom-elektrikli-arac/">Projeyi incele →</a>
-            </div>
-          </article>
-        </li>
-        <li class="reveal" data-cat="roket gomulu">
-          <article class="project-card">
-            <a class="card-media" href="orta-irtifa-roket/" tabindex="-1" aria-hidden="true"><img src="../assets/img/projeler/roket24-render.webp" alt="" loading="lazy"></a>
-            <div class="card-body">
-              <div class="card-meta"><span class="year">2024</span><span class="team">Aeronist Aerospace</span></div>
-              <h2><a href="orta-irtifa-roket/">Orta İrtifa Roketi</a></h2>
-              <p class="comp">TEKNOFEST 2024 Roket Yarışması · Orta İrtifa (A2)</p>
-              <p class="role-line"><span>Rolüm:</span> Aviyonik Yazılım Geliştirici · <span>Sonuç:</span> Finalist</p>
-              <p class="summary">4 kg görev yükü taşıyan, 3.761 m tepe noktasına tasarlanmış, iki bağımsız uçuş bilgisayarlı roket. Özgün uçuş kartımız Zeptus ve C# yer istasyonu ile.</p>
-              <ul class="tags" aria-label="Teknolojiler"><li>Arduino</li><li>C++</li><li>C#</li><li>LoRa</li><li>GPS</li></ul>
-              <a class="more" href="orta-irtifa-roket/">Projeyi incele →</a>
-            </div>
-          </article>
-        </li>
-        <li class="reveal" data-cat="iha">
-          <article class="project-card">
-            <a class="card-media" href="dronics-iha/" tabindex="-1" aria-hidden="true"><img src="../assets/img/projeler/dronics-render.webp" alt="" loading="lazy"></a>
-            <div class="card-body">
-              <div class="card-meta"><span class="year">2021</span><span class="team">DRONICS</span></div>
-              <h2><a href="dronics-iha/">Döner Kanat İHA</a></h2>
-              <p class="comp">TEKNOFEST 2021 Liseler Arası İHA Yarışması · Döner Kanat</p>
-              <p class="role-line"><span>Rolüm:</span> İHA Pilotu · <span>Sonuç:</span> Kavramsal Tasarım Raporu</p>
-              <p class="summary">Lise takımımızla yük taşıyıp otonom bırakabilen bir quadcopter tasarladık. Takımda İHA pilotuydum.</p>
-              <ul class="tags" aria-label="Teknolojiler"><li>Pixhawk</li><li>Teknik çizim</li><li>Kavramsal tasarım</li></ul>
-              <a class="more" href="dronics-iha/">Projeyi incele →</a>
-            </div>
-          </article>
-        </li>
+{%- assign projeler = site.projeler | sort: "sira" -%}
+{%- for p in projeler %}
+{% include proje-karti.html p=p %}
+{%- endfor %}
         </ol>
       </div>
     </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <span>© <span id="year">2026</span> Denizcan Özcan</span>
-      <a href="#main">Başa dön ↑</a>
-    </div>
-  </footer>
-</body>
-</html>

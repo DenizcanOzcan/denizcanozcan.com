@@ -1,0 +1,6 @@
+{%- comment -%}
+  Proje görseli. Genişlik/yükseklik _data/gorseller.yml'den okunur (sayfa yüklenirken kayma olmasın diye).
+  Parametreler: dosya (assets/img/projeler/ içindeki ad), alt, lazy (true ise geç yüklenir).
+{%- endcomment -%}
+{%- assign boyut = site.data.gorseller[include.dosya] -%}
+<img{% if boyut %} width="{{ boyut[0] }}" height="{{ boyut[1] }}"{% endif %} src="/assets/img/projeler/{{ include.dosya }}" alt="{{ include.alt | escape }}"{% if include.lazy %} loading="lazy"{% endif %}>

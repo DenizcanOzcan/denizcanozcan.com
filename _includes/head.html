@@ -1,0 +1,43 @@
+{%- comment -%}
+  Tüm sayfaların <head> bölümü. Sayfa başına değişen değerler front matter'dan gelir:
+  title, description, og_image (isteğe bağlı), noindex (isteğe bağlı).
+{%- endcomment -%}
+{%- if page.title -%}
+  {%- capture tam_baslik -%}{{ page.title }} · {{ site.title }}{%- endcapture -%}
+{%- else -%}
+  {%- capture tam_baslik -%}{{ site.title }} · Projeler ve Hobiler{%- endcapture -%}
+{%- endif -%}
+{%- assign kanonik = page.url | replace: "index.html", "" | prepend: site.url -%}
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ tam_baslik }}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+{%- if page.noindex %}
+  <meta name="robots" content="noindex">
+{%- endif %}
+  <meta name="author" content="{{ site.title }}">
+  <meta name="theme-color" content="#0f1216">
+{%- unless page.noindex %}
+  <link rel="canonical" href="{{ kanonik }}">
+{%- endunless %}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ tam_baslik | escape }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+{%- unless page.noindex %}
+  <meta property="og:url" content="{{ kanonik }}">
+{%- endunless %}
+{%- if page.og_image %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="{{ site.url }}/assets/img/projeler/{{ page.og_image }}">
+{%- else %}
+  <meta name="twitter:card" content="summary">
+{%- endif %}
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script src="/assets/js/main.js" defer></script>
