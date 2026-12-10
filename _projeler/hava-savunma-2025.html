@@ -1,0 +1,64 @@
+---
+title: Hava Savunma Sistemi
+description: "Hedefleri kamera ve YOLO ile tespit eden, iki eksenli step motorlu taretle kilitlenen sistemin ilk sürümü. Finalde 520 takım arasında 5. olduk; yazılım ekibinin kaptanıydım."
+
+# Projeler sayfasındaki sıra (1 = en yeni)
+sira: 4
+kategoriler: [goruntu, gomulu]
+
+rol: Yazılım Kaptanı
+sonuc: Finalist · 520 takım arasında 5.
+yil: 2025
+takim: Aeronist SkyPulse
+yarisma: TEKNOFEST 2025 Hava Savunma Sistemleri Yarışması
+teknolojiler: [Python, PyQt, YOLO, STM32, PID, LQR, Kalman]
+
+# Görseller assets/img/projeler/ klasöründedir
+kapak:
+  dosya: hss25-taret.webp
+  alt: Taret ve dişli aktarım tasarımı
+kart_gorseli: hss25-taret.webp
+og_image: hss25-taret.webp
+
+# PDF dosyaları assets/docs/raporlar/hava-savunma-2025/ klasöründedir
+raporlar:
+  - ad: Final Değerlendirme Sunumu
+    dosya: AeronistSkyPulse_FinalDegerlendirmeSunumu_2025.pdf
+    boyut: "1,8 MB"
+  - ad: Kritik Tasarım Raporu (KTR)
+    dosya: AeronistSkyPulse_KritikTasarimRaporu_2025.pdf
+    boyut: "3,3 MB"
+  - ad: Ön Tasarım Raporu (ÖTR)
+    dosya: AeronistSkyPulse_OnTasarimRaporu_2025.pdf
+    boyut: "1,2 MB"
+
+galeri:
+  - dosya: hss25-taret.webp
+    alt: Taret ve dişli aktarım tasarımı
+  - dosya: hss25-kart.webp
+    alt: Kontrol kartı PCB tasarımı
+---
+<section>
+  <h2>Proje hakkında</h2>
+  <p>SkyPulse ekibinin ilk hava savunma sistemi. Balon ve şekil hedeflerini kamerayla tespit edip ayırt eden, iki eksende dönerek hedefe kilitlenen ve atış yapan bir taret tasarlayıp ürettik. ÖTR, KTR ve final değerlendirme sunumu aşamalarını tamamladık; bu çalışma 2026 ÇELİKKUBBE sisteminin temelini oluşturdu.</p>
+</section>
+<section>
+  <h2>Nasıl çalışıyor</h2>
+  <ul class="how">
+    <li><b>Mekanik:</b> Simetrik yerleşimli, dişli aktarımlı iki eksenli taret.</li>
+    <li><b>Elektronik:</b> Kendi tasarladığımız ana kontrol ve kumanda kartları, STM32F446 ve step motor sürücüleri.</li>
+    <li><b>Yazılım:</b> İki katmanlı mimari. PyQt yer kontrol arayüzü görüntü işleme ve YOLO ile hedef tespitini yürütür; gömülü katman komutları doğrulayıp step motorları PID ile sürer.</li>
+    <li><b>Kontrol:</b> PID ve LQR + Kalman yaklaşımları birim basamak ve takip senaryolarında karşılaştırıldı.</li>
+  </ul>
+</section>
+<section>
+  <h2>Teknik özellikler</h2>
+  <div class="spec-table-wrap">
+    <table class="spec-table">
+      <tr><th scope="row">Mikrodenetleyici</th><td>STM32F446</td></tr>
+      <tr><th scope="row">Tespit</th><td>YOLO (.pt / .onnx / TensorRT .engine)</td></tr>
+      <tr><th scope="row">Arayüz</th><td>PyQt yer kontrol istasyonu</td></tr>
+      <tr><th scope="row">Aşamalar</th><td>ÖTR, KTR, Final sunumu</td></tr>
+    </table>
+  </div>
+</section>

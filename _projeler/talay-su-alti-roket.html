@@ -1,0 +1,63 @@
+---
+title: TALAY Su Altı Roket (Torpido) Aracı
+description: "Su altında otonom seyreden, burun konisini açıp roket ateşleyen bir torpido aracı. Final 20–23 Ağustos 2026'da Gölcük'teydi."
+
+# Projeler sayfasındaki sıra (1 = en yeni)
+sira: 2
+kategoriler: [roket, gomulu]
+
+rol: Gömülü Yazılım Kaptanı
+sonuc: Finalist
+yil: 2026
+takim: TALAY
+yarisma: TEKNOFEST 2026 Su Altı Roket Yarışması · Mavi Vatan
+teknolojiler: [Arduino, C/C++, BNO055, Sensör füzyonu, Gömülü sistemler, Hidrodinamik analiz]
+
+# Görseller assets/img/projeler/ klasöründedir
+kapak:
+  dosya: talay-render.webp
+  alt: "Aracın genel görünümü, ağırlık ve basınç merkezleri"
+kart_gorseli: talay-render.webp
+og_image: talay-render.webp
+
+# PDF dosyaları assets/docs/raporlar/talay-su-alti-roket/ klasöründedir
+raporlar:
+  - ad: Kritik Tasarım Raporu (KTR)
+    dosya: TALAY_KritikTasarimRaporu_2026.pdf
+    boyut: "14,3 MB"
+  - ad: Ön Tasarım Raporu (ÖTR)
+    dosya: TALAY_OnTasarimRaporu_2026.pdf
+    boyut: "3,4 MB"
+
+galeri:
+  - dosya: talay-render.webp
+    alt: "Aracın genel görünümü, ağırlık ve basınç merkezleri"
+  - dosya: talay-ic.webp
+    alt: Gövde iç yerleşimi
+---
+<section>
+  <h2>Proje hakkında</h2>
+  <p>TEKNOFEST Mavi Vatan kapsamında geliştirdiğimiz torpido aracı; tam sızdırmazlık, otonom sürüş, burun konisinin açılması ve roket ateşleme görevlerini yerine getirecek şekilde tasarlandı. Mekanik tasarımın kriterlere uygunluğu yapısal ve hidrodinamik analizlerle doğrulandı, bağlantı noktalarındaki O-ring sızdırmazlık elemanlarının boyutları hesaplandı. Burun konisi için lineer hareketi açısal harekete çeviren özgün bir mekanizma tasarlandı.</p>
+</section>
+<section>
+  <h2>Nasıl çalışıyor</h2>
+  <ul class="how">
+    <li><b>Yönelim ve konum:</b> IMU (BNO055) ve hız sensöründen gelen veriler birleştirilerek aracın yönelimi ve konumu kestirilir.</li>
+    <li><b>Kıyıya uzaklık kestirimi:</b> Basınç sensöründen gelen derinlik verisi, operasyon bölgesinin izobat haritasıyla ilişkilendirilerek aracın kıyıya olan uzaklığını tahmin eden özgün bir algoritma geliştirildi.</li>
+    <li><b>Görev yürütme:</b> Elde edilen durum bilgisi stabilizasyon, hedefe yönelme ve görev adımlarının otonom yürütülmesinde kullanılır.</li>
+    <li><b>İtki ve güç:</b> İtki sistemi seçildi, sensörlerin güç gereksinimleri hesaplanarak batarya ve güç dağıtım mimarisi belirlendi.</li>
+    <li><b>Yazılım:</b> BNO055 ve OLED için kendi kütüphanelerimizi yazdık; ESC, buzzer ve yaw/pitch/roll testleri ayrı Arduino çizimleriyle yapıldı.</li>
+  </ul>
+</section>
+<section>
+  <h2>Teknik özellikler</h2>
+  <div class="spec-table-wrap">
+    <table class="spec-table">
+      <tr><th scope="row">Yarışma</th><td>Su Altı Roket, Mavi Vatan</td></tr>
+      <tr><th scope="row">Final</th><td>20–23 Ağustos 2026, Gölcük</td></tr>
+      <tr><th scope="row">Rapor aşamaları</th><td>ÖTR ve KTR</td></tr>
+      <tr><th scope="row">IMU</th><td>BNO055 (özgün kütüphane, yazılımsal I2C)</td></tr>
+      <tr><th scope="row">Analizler</th><td>Yapısal (Von Mises) ve hidrodinamik</td></tr>
+    </table>
+  </div>
+</section>

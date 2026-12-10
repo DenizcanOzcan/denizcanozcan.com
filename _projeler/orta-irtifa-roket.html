@@ -1,0 +1,103 @@
+---
+title: Orta İrtifa Roketi
+description: "4 kg görev yükü taşıyan, 3.761 m tepe noktasına tasarlanmış, iki bağımsız uçuş bilgisayarlı roket. Özgün uçuş kartımız Zeptus ve C# yer istasyonu ile."
+
+# Projeler sayfasındaki sıra (1 = en yeni)
+sira: 6
+kategoriler: [roket, gomulu]
+
+rol: Aviyonik Yazılım Geliştirici
+sonuc: Finalist
+yil: 2024
+takim: Aeronist Aerospace
+yarisma: TEKNOFEST 2024 Roket Yarışması · Orta İrtifa (A2)
+teknolojiler: [Arduino, C++, "C#", LoRa, GPS, Mahony filtresi, OpenRocket, Ansys]
+
+# Görseller assets/img/projeler/ klasöründedir
+kapak:
+  dosya: roket24-render.webp
+  alt: Roketin kanatçık ve motor bölümü
+kart_gorseli: roket24-render.webp
+og_image: roket24-render.webp
+
+# PDF dosyaları assets/docs/raporlar/orta-irtifa-roket/ klasöründedir
+raporlar:
+  - ad: Atış Hazırlık Raporu (AHR)
+    dosya: AERONIST_AtisHazirlikRaporu_2024.pdf
+    boyut: "10,0 MB"
+  - ad: Takım posteri
+    dosya: AERONIST_Poster_2024.pdf
+    boyut: "8,4 MB"
+  - ad: Kritik Tasarım Raporu (KTR)
+    dosya: AERONIST_KritikTasarimRaporu_2024.pdf
+    boyut: "6,6 MB"
+  - ad: Uçuş Benzetim Raporu (KTR)
+    dosya: AERONIST_UcusBenzetimRaporu_2024.pdf
+    boyut: "2,3 MB"
+  - ad: Test Raporu
+    dosya: AERONIST_TestRaporu_2024.pdf
+    boyut: "1,0 MB"
+  - ad: HTEA tablosu (KTR)
+    dosya: AERONIST_KTR_HTEA_2024.pdf
+    boyut: 120 KB
+  - ad: Kütle bütçesi (KTR)
+    dosya: AERONIST_KTR_KutleButcesi_2024.pdf
+    boyut: 135 KB
+  - ad: Gereksinim kontrol listesi (KTR)
+    dosya: AERONIST_KTR_GereksinimKontrolListesi_2024.pdf
+    boyut: 250 KB
+  - ad: Atış günü kontrol listesi (KTR)
+    dosya: AERONIST_KTR_AtisGunuKontrolListesi_2024.pdf
+    boyut: 95 KB
+  - ad: Roket bütünleştirme stratejisi (KTR)
+    dosya: AERONIST_KTR_RoketButunlestirme_2024.pdf
+    boyut: 272 KB
+  - ad: Ön Tasarım Raporu (ÖTR)
+    dosya: AERONIST_OnTasarimRaporu_2024.pdf
+    boyut: "5,1 MB"
+  - ad: Uçuş Benzetim Raporu (ÖTR)
+    dosya: AERONIST_OTR_UcusBenzetimRaporu_2024.pdf
+    boyut: "1,5 MB"
+  - ad: HTEA tablosu (ÖTR)
+    dosya: AERONIST_HTEA_2024.pdf
+    boyut: 111 KB
+  - ad: Kütle bütçesi (ÖTR)
+    dosya: AERONIST_OTR_KutleButcesi_2024.pdf
+    boyut: 18 KB
+
+galeri:
+  - dosya: roket24-render.webp
+    alt: Roketin kanatçık ve motor bölümü
+  - dosya: roket24-aviyonik-render.webp
+    alt: Aviyonik bölmesi
+  - dosya: roket24-burun.webp
+    alt: Üretilen burun konisi
+---
+<section>
+  <h2>Proje hakkında</h2>
+  <p>Orta İrtifa kategorisinde roketin en az 8.000 ft&#x27;e çıkması, 4 kg&#x27;lık görev yükünü taşıyıp ayırması ve roketle görev yükünün yer istasyonuna anlık konum göndermesi gerekiyor. Takım olarak roketi tasarladık, ürettik ve yer testlerinden geçirdik; ÖTR, KTR ve Atış Hazırlık Raporu aşamalarını tamamladık. Görev yükünde bilimsel görev olarak, ölçekli kanatçıklara bağlı strain gauge ile yapısal parçaların ivme tepkisini ölçtük.</p>
+</section>
+<section>
+  <h2>Nasıl çalışıyor</h2>
+  <ul class="how">
+    <li><b>Çift aviyonik:</b> Birbirinden bağımsız iki uçuş bilgisayarı var: takımın tasarladığı Zeptus kartı (ATmega328PB, BME280, LSM6DSO32) ve ticari EasyMini.</li>
+    <li><b>Kurtarma algoritması:</b> 3 g'yi aşan ivmeyle kalkış algılanır, Mach geçişinden etkilenmemek için 7 s beklenir. Mahony filtresiyle hesaplanan eğim 70°'yi geçerse veya irtifa art arda 5 ölçümde düşerse 1. ayrılma, 500 m altında ana paraşüt tetiklenir.</li>
+    <li><b>Haberleşme:</b> NEO-6M GPS ve LoRa E32 (868 MHz) ile irtifa, konum, ivme, açı ve sıcaklık verisi checksum'lı paketlerle gönderilir.</li>
+    <li><b>Yer istasyonu:</b> C# ve GMap.NET ile yazılmış harita arayüzü.</li>
+    <li><b>Testler:</b> Uzun mesafe haberleşme testi, vakum kabında algoritma testi ve kara barutlu ayrılma testleri yapıldı.</li>
+  </ul>
+</section>
+<section>
+  <h2>Teknik özellikler</h2>
+  <div class="spec-table-wrap">
+    <table class="spec-table">
+      <tr><th scope="row">Boy / çap</th><td>2205 mm / 112 mm</td></tr>
+      <tr><th scope="row">Kalkış kütlesi</th><td>21,9 kg</td></tr>
+      <tr><th scope="row">Görev yükü</th><td>4,23 kg</td></tr>
+      <tr><th scope="row">Tepe noktası (OpenRocket)</th><td>3.761 m</td></tr>
+      <tr><th scope="row">En yüksek hız</th><td>284 m/s (0,853 Mach)</td></tr>
+      <tr><th scope="row">Stabilite</th><td>2,13 cal</td></tr>
+      <tr><th scope="row">Paraşütler</th><td>Sürüklenme, ana ve görev yükü</td></tr>
+    </table>
+  </div>
+</section>

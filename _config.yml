@@ -1,0 +1,31 @@
+# Jekyll ayarları. GitHub Pages bu dosyayı görünce siteyi Jekyll ile derler.
+# Değişikliklerin etkisini yerelde görmek için: jekyll serve (README'ye bakın).
+
+title: Denizcan Özcan
+url: https://denizcanozcan.com
+lang: tr
+
+# Her proje _projeler/ klasöründe tek bir dosyadır ve /projeler/<dosya-adı>/ adresinde yayınlanır.
+collections:
+  projeler:
+    output: true
+    permalink: /projeler/:name/
+
+# Tüm proje sayfaları için ortak değerler (her dosyada tekrar yazmamak için)
+defaults:
+  - scope:
+      path: ""
+      type: projeler
+    values:
+      layout: proje
+      menu: projeler
+      ust:
+        ad: Projeler
+        url: /projeler/
+
+# Sitede yayınlanmayacak dosyalar
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

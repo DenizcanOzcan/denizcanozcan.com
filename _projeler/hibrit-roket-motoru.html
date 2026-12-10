@@ -1,0 +1,63 @@
+---
+title: N2O / Parafin Hibrit Roket Motoru
+description: "Azot protoksit oksitleyicili, parafin yakıtlı bir hibrit roket motorunu üretmeden önce Simulink'te uçtan uca modelledik: tank, enjektör, yanma odası ve lüle birlikte."
+
+# Projeler sayfasındaki sıra (1 = en yeni)
+sira: 1
+kategoriler: [roket]
+
+rol: Simülasyon (Aeronist Thrustworks)
+sonuc: Devam ediyor
+yil: 2026
+takim: Aeronist
+yarisma: TEKNOFEST 2026 Roket Yarışması · B2 Hibrit Yakıtlı Roket Motoru Geliştirilmesi
+teknolojiler: [MATLAB, Simulink, Simscape, NASA CEA, Termodinamik, "P&ID"]
+
+# Görseller assets/img/projeler/ klasöründedir
+kapak:
+  dosya: hibrit-sim.webp
+  alt: "Motor simülasyon sonuçları: itki, basınç, tank sıcaklığı ve debi"
+kart_gorseli: hibrit-sim.webp
+og_image: hibrit-sim.webp
+
+# PDF dosyaları assets/docs/raporlar/hibrit-roket-motoru/ klasöründedir
+raporlar:
+  - ad: Dolum sistemi Simulink şeması
+    dosya: DolumSistemi_SimulinkSemasi.pdf
+    boyut: 411 KB
+
+galeri:
+  - dosya: hibrit-sim.webp
+    alt: "Motor simülasyon sonuçları: itki, basınç, tank sıcaklığı ve debi"
+  - dosya: hibrit-pid.webp
+    alt: "Dolum ve test düzeneği P&ID şeması"
+---
+<section>
+  <h2>Proje hakkında</h2>
+  <p>Hibrit roket motorunda yakıt katı, oksitleyici sıvıdır. Bu çalışmanın amacı motoru üretip ateşlemeden önce tank, enjektör, yanma odası ve lüleyi birlikte modelleyerek itkiyi, basıncı ve yanma süresini öngörmek; ardından dolum ve test düzeneğini güvenli şekilde tasarlamaktı. Oksitleyici olarak kendi buhar basıncıyla tanktan enjektöre itilen (self-pressurizing) N2O, yakıt olarak da %89,5 parafin, %5 stearik asit, %5 EVA ve %0,5 karbon siyahından oluşan katı bir tane kullanılıyor.</p>
+</section>
+<section>
+  <h2>Nasıl çalışıyor</h2>
+  <ul class="how">
+    <li><b>Dolum:</b> N2O tüpünden gelen sıvı, çek valf, küresel vana ve hızlı bağlantı üzerinden uçuş tankına doldurulur. Azot hattı süpürme ve basınçlandırma için kullanılır, fazla basınç emniyet valfleriyle tahliye edilir.</li>
+    <li><b>Ateşleme:</b> Ana vana açılınca N2O, 5 delikli enjektörden yanma odasına püskürür ve parafin tanenin iç yüzeyinde yanar. Tane yandıkça içten dışa doğru geriler (regresyon).</li>
+    <li><b>İtki:</b> Sıcak gazlar yakınsak-ıraksak lüleden çıkarak itki üretir. Tank boşaldıkça basınç ve itki düşer.</li>
+    <li><b>Ölçüm:</b> Test düzeneğinde iki yük hücresi, basınç sensörleri, dört termokupl ve tank çıkışında bir RTD bulunur.</li>
+    <li><b>Yanma analizi:</b> NASA CEA ile 1–30 bar oda basıncı ve 1–10 O/F aralığı için γ, molekül kütlesi ve alev sıcaklığı tabloları üretildi.</li>
+  </ul>
+</section>
+<section>
+  <h2>Teknik özellikler</h2>
+  <div class="spec-table-wrap">
+    <table class="spec-table">
+      <tr><th scope="row">Tepe itki</th><td>≈ 105 N</td></tr>
+      <tr><th scope="row">Yanma süresi</th><td>≈ 10 s</td></tr>
+      <tr><th scope="row">Hedef O/F oranı</th><td>6,7</td></tr>
+      <tr><th scope="row">Yanma odası sıcaklığı (CEA)</th><td>3206 K</td></tr>
+      <tr><th scope="row">Özgül itki (deniz seviyesi)</th><td>≈ 206 s</td></tr>
+      <tr><th scope="row">Lüle boğaz / çıkış çapı</th><td>10,02 mm / 15,3 mm</td></tr>
+      <tr><th scope="row">Oksitleyici tank hacmi</th><td>0,54 L</td></tr>
+      <tr><th scope="row">Tank basıncı</th><td>≈ 5,6 MPa → 0</td></tr>
+    </table>
+  </div>
+</section>

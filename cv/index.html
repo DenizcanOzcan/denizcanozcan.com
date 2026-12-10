@@ -1,110 +1,26 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CV ve Portfolyo · Denizcan Özcan</title>
-  <meta name="description" content="Denizcan Özcan&#x27;ın Türkçe ve İngilizce CV&#x27;si ile mühendislik portfolyosu, PDF olarak indirilebilir.">
-  <meta name="author" content="Denizcan Özcan">
-  <meta name="theme-color" content="#0f1216">
-  <link rel="canonical" href="https://denizcanozcan.com/cv/">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="tr_TR">
-  <meta property="og:site_name" content="Denizcan Özcan">
-  <meta property="og:title" content="CV ve Portfolyo · Denizcan Özcan">
-  <meta property="og:description" content="Denizcan Özcan&#x27;ın Türkçe ve İngilizce CV&#x27;si ile mühendislik portfolyosu, PDF olarak indirilebilir.">
-  <meta property="og:url" content="https://denizcanozcan.com/cv/">
-  <meta name="twitter:card" content="summary">
-  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/fonts.css">
-  <link rel="stylesheet" href="../assets/css/main.css">
-  <script src="../assets/js/main.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">İçeriğe geç</a>
-  <header class="site-header">
-    <div class="container">
-      <a class="brand" href="../" aria-label="Ana sayfa"><span class="brand-mark" aria-hidden="true">DÖ</span>Denizcan Özcan</a>
-      <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Menüyü aç">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <nav class="nav" id="site-nav" aria-label="Ana menü">
-        <a href="../">Ana Sayfa</a>
-        <a href="../projeler/">Projeler</a>
-        <a href="../hobiler/">Hobiler</a>
-        <a href="../cv/" aria-current="page">CV ve Portfolyo</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="page-head">
-      <div class="container">
-        <div class="crumb"><a href="../">Ana Sayfa</a> / CV ve Portfolyo</div>
-        <h1>CV ve Portfolyo</h1>
-        <p>Güncel CV'm ve projelerimde neyi neden seçtiğimi, sonuçları nasıl doğruladığımı anlatan mühendislik portfolyom. Türkçe ve İngilizce.</p>
-      </div>
-    </section>
+---
+layout: sayfa
+title: CV ve Portfolyo
+description: "Denizcan Özcan'ın Türkçe ve İngilizce CV'si ile mühendislik portfolyosu, PDF olarak indirilebilir."
+menu: cv
+lead: "Güncel CV'm ve projelerimde neyi neden seçtiğimi, sonuçları nasıl doğruladığımı anlatan mühendislik portfolyom. Türkçe ve İngilizce."
+---
     <section>
       <div class="container">
         <div class="cv-grid">
+{%- for belge in site.data.cv %}
           <article class="cv-card reveal">
             <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
             <div class="cv-meta">
-              <h2>CV</h2>
-              <p>Türkçe · 2 sayfa · PDF · 732 KB</p>
+              <h2>{{ belge.baslik }}</h2>
+              <p>{{ belge.bilgi }}</p>
             </div>
             <div class="cv-actions">
-              <a class="btn" href="../assets/docs/cv/Denizcan_Ozcan_CV_TR.pdf" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
-              <a class="btn btn-ghost" href="../assets/docs/cv/Denizcan_Ozcan_CV_TR.pdf" target="_blank" rel="noopener">Görüntüle</a>
+              <a class="btn" href="/assets/docs/cv/{{ belge.dosya }}" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
+              <a class="btn btn-ghost" href="/assets/docs/cv/{{ belge.dosya }}" target="_blank" rel="noopener">Görüntüle</a>
             </div>
           </article>
-          <article class="cv-card reveal">
-            <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
-            <div class="cv-meta">
-              <h2>CV</h2>
-              <p>English · 2 pages · PDF · 737 KB</p>
-            </div>
-            <div class="cv-actions">
-              <a class="btn" href="../assets/docs/cv/Denizcan_Ozcan_CV_EN.pdf" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
-              <a class="btn btn-ghost" href="../assets/docs/cv/Denizcan_Ozcan_CV_EN.pdf" target="_blank" rel="noopener">Görüntüle</a>
-            </div>
-          </article>
-          <article class="cv-card reveal">
-            <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
-            <div class="cv-meta">
-              <h2>Mühendislik Portfolyosu</h2>
-              <p>Türkçe · 9 sayfa · PDF · 796 KB</p>
-            </div>
-            <div class="cv-actions">
-              <a class="btn" href="../assets/docs/cv/Denizcan_Ozcan_Portfolyo_TR.pdf" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
-              <a class="btn btn-ghost" href="../assets/docs/cv/Denizcan_Ozcan_Portfolyo_TR.pdf" target="_blank" rel="noopener">Görüntüle</a>
-            </div>
-          </article>
-          <article class="cv-card reveal">
-            <span class="doc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
-            <div class="cv-meta">
-              <h2>Engineering Portfolio</h2>
-              <p>English · 9 pages · PDF · 786 KB</p>
-            </div>
-            <div class="cv-actions">
-              <a class="btn" href="../assets/docs/cv/Denizcan_Ozcan_Portfolio_EN.pdf" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>İndir</span></a>
-              <a class="btn btn-ghost" href="../assets/docs/cv/Denizcan_Ozcan_Portfolio_EN.pdf" target="_blank" rel="noopener">Görüntüle</a>
-            </div>
-          </article>
+{%- endfor %}
         </div>
       </div>
     </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <span>© <span id="year">2026</span> Denizcan Özcan</span>
-      <a href="#main">Başa dön ↑</a>
-    </div>
-  </footer>
-</body>
-</html>

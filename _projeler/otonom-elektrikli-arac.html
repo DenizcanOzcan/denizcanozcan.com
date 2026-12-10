@@ -1,0 +1,64 @@
+---
+title: Otonom Elektrikli Araç
+description: "Şasisinden batarya yönetim kartına kadar takımca üretilen, ROS 2 ile şerit takibi, engelden kaçma, durak ve park görevlerini otonom yapan elektrikli araç."
+
+# Projeler sayfasındaki sıra (1 = en yeni)
+sira: 5
+kategoriler: [otonom, goruntu, gomulu]
+
+rol: Gömülü Yazılım Geliştirici
+sonuc: Finalist
+yil: 2024
+takim: Mostra-Otonom
+yarisma: TEKNOFEST 2024 Robotaksi-Binek Otonom Araç Yarışması · Özgün Araç
+teknolojiler: [ROS 2, Python, YOLOv8, LIDAR, STM32, PCB tasarımı, BMS]
+
+# Görseller assets/img/projeler/ klasöründedir
+kapak:
+  dosya: mostra-kabuk.webp
+  alt: Karbon fiber kabuk tasarımı ve sensör yerleşimi
+kart_gorseli: mostra-kabuk.webp
+og_image: mostra-kabuk.webp
+
+# PDF dosyaları assets/docs/raporlar/otonom-elektrikli-arac/ klasöründedir
+raporlar:
+  - ad: Kritik Tasarım Raporu (KTR)
+    dosya: MostraOtonom_KTR_2024.pdf
+    boyut: "10,0 MB"
+  - ad: Teknik Yeterlilik Formu (TYF)
+    dosya: MostraOtonom_TYF_2024.pdf
+    boyut: "5,6 MB"
+
+galeri:
+  - dosya: mostra-kabuk.webp
+    alt: Karbon fiber kabuk tasarımı ve sensör yerleşimi
+  - dosya: mostra-bms.webp
+    alt: Batarya Yönetim Sistemi (BYS) kartı
+---
+<section>
+  <h2>Proje hakkında</h2>
+  <p>Özgün Araç kategorisinde aracın kendisini de (şasi, motor, batarya, kontrol kartları) takım olarak tasarlayıp ürettik. Araç, alüminyum şasili ve karbon fiber kabuklu, otonom sürüş yapabilen elektrikli bir araç. Parkurda araç şerit çizgilerini takip ediyor, trafik işaretlerine uyuyor, durak cebine girip bekliyor, engel çıkınca şerit değiştiriyor ve bitişte park ediyor. Elektronik tarafta AKS (Araç Kontrol Sistemi) ve BYS (Batarya Yönetim Sistemi) kartları takımın kendi tasarımı.</p>
+</section>
+<section>
+  <h2>Nasıl çalışıyor</h2>
+  <ul class="how">
+    <li><b>Haritalama ve lokalizasyon:</b> Parkur LIDAR ile NDT yöntemiyle 3B nokta bulutu haritasına çevrilir; araç canlı LIDAR verisini bu haritayla eşleştirerek konumunu bulur.</li>
+    <li><b>Yol planlama ve kontrol:</b> A* ile waypoint üretilir; direksiyon için Pure-Pursuit, hız için PID kullanılır.</li>
+    <li><b>Algılama:</b> Trafik işaretleri YOLOv8 ile tespit edilir, LIDAR-kamera füzyonu ile nesne uzaklığı bulunur.</li>
+    <li><b>AKS kartı (STM32F407):</b> Ana bilgisayardan UART ile hız ve direksiyon komutunu alır; motor sürücüyü, direksiyon servosunu ve brake-by-wire fren lineer motorunu sürer. LoRa ile uzaktan Başla / Acil Dur komutlarını alır.</li>
+    <li><b>BYS kartı (STM32F303):</b> Beş sıcaklık sensörüyle bataryayı izler, pasif hücre dengelemesi yapar; 35 °C'de fan, 55 °C'de uyarı, 70 °C'de güç kesme. Duman algılanırsa sistemi kapatır.</li>
+  </ul>
+</section>
+<section>
+  <h2>Teknik özellikler</h2>
+  <div class="spec-table-wrap">
+    <table class="spec-table">
+      <tr><th scope="row">Boyutlar</th><td>274 × 142 × 121 cm</td></tr>
+      <tr><th scope="row">Şasi / kabuk</th><td>Alüminyum / 3 kat karbon fiber</td></tr>
+      <tr><th scope="row">Tahrik</th><td>1500 W BLDC hub motor</td></tr>
+      <tr><th scope="row">Batarya</th><td>84 V, 28,8 Ah, 180 adet 18650 (20S9P)</td></tr>
+      <tr><th scope="row">Yazılım</th><td>ROS 2 Humble</td></tr>
+      <tr><th scope="row">Sensörler</th><td>Ouster OS1-16 LIDAR, ZED 2, RTK-GNSS, IMU</td></tr>
+    </table>
+  </div>
+</section>
