@@ -1,0 +1,24 @@
+# Oyun Geliştirme sayfasındaki oyunlar. Görseller assets/img/oyunlar/ altında durur
+# ve boyutları _data/gorseller.yml'ye de yazılmalıdır.
+# durum: kapali_test (Play'de kapalı test, "Teste katıl" bağlantısı gösterilir),
+#        yakinda (henüz kapalı testte değil) veya yayinda (herkese açık).
+# gorseller_en: İngilizce sayfada gösterilecek ekran görüntüleri (yoksa gorseller kullanılır).
+- paket: com.elektrocan.electronicdevicefactory
+  ad: Electronic Device Factory
+  tur: { tr: Boşta tıklama / simülasyon, en: Idle / simulation }
+  durum: kapali_test
+  ikon: edf-ikon.webp
+  gorseller: [edf-1.webp, edf-2.webp, edf-3.webp, edf-4.webp]
+  gorseller_en: [edf-1-en.webp, edf-2-en.webp, edf-3-en.webp, edf-4-en.webp]
+  aciklama:
+    tr: "Garajda tek bir makineyle başlayıp dünyanın en büyük elektronik fabrikasını kurduğun bir boşta tıklama oyunu. Bant üzerindeki devre kartları iz aşındırıcıdan robot kola, lehim fırınından kalite tarayıcıya kadar her makinede değer kazanıyor. Akıllı telefondan mini uyduya altı ürün, yetenek ağacı, yeniden markalaşma ve sen yokken de süren üretim var. Türkçe ve İngilizce, internetsiz oynanabiliyor."
+    en: "An idle game where you start with a single machine in a garage and grow the world's biggest electronics factory. Circuit boards gain value at every machine on the line, from the trace etcher and robot arm to the solder oven and quality scanner. It has six products from smartphones to mini satellites, a skill tree, rebranding for permanent bonuses and offline production. Available in Turkish and English, and playable offline."
+- paket: com.denizcanozcan.cargojamsolver
+  ad: Cargo Jam Solver
+  tur: { tr: Bulmaca, en: Puzzle }
+  durum: yakinda
+  ikon: cjs-ikon.webp
+  gorseller: [cjs-1.webp, cjs-2.webp, cjs-3.webp, cjs-4.webp]
+  aciklama:
+    tr: "Renkli konteynerleri vinçle doğru sırayla alıp rıhtımdaki doğru gemiye yüklediğin rahatlatıcı ama düşündüren bir bulmaca oyunu. Kancalar sınırlı: yanlış sırayla alırsan liman tıkanır. Sonsuz bölümler, 40 ft konteynerler ve çok katlı yığınlarla her bölüm farklı."
+    en: "A relaxing but thoughtful puzzle game where you lift colourful containers with a crane in the right order and load them onto the matching ship at the dock. Hooks are limited, so pick in the wrong order and the port jams. Endless levels, 40 ft containers and multi-level stacks keep every level different."
