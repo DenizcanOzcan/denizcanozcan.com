@@ -1,0 +1,19 @@
+# Oyun Geliştirme sayfasındaki oyunlar. Görseller assets/img/oyunlar/ altında durur
+# ve boyutları _data/gorseller.yml'ye de yazılmalıdır.
+# durum: kapali_test (Play'de kapalı test) veya yayinda (herkese açık).
+- paket: com.elektrocan.electronicdevicefactory
+  ad: Electronic Device Factory
+  durum: kapali_test
+  ikon: ""
+  gorseller: []
+  aciklama:
+    tr: ""
+    en: ""
+- paket: com.denizcanozcan.cargojamsolver
+  ad: Cargo Jam Solver
+  durum: kapali_test
+  ikon: ""
+  gorseller: []
+  aciklama:
+    tr: ""
+    en: ""

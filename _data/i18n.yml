@@ -42,6 +42,19 @@ tr:
     avrupa: "Yakından: Avrupa ve Kafkasya"
     dunya_etiket: Gezdiğim ülkeleri gösteren dünya haritası
     avrupa_etiket: Gezdiğim ülkeleri gösteren Avrupa haritası
+  oyun:
+    kapali_test: Kapalı testte
+    yayinda: Google Play'de
+    ekran_goruntusu: ekran görüntüsü
+    teste_katil: Teste katıl
+    play_sayfasi: Google Play sayfası
+    testci_baslik: Testçi olmak ister misin?
+    adim1: "Google Play'de kullandığın Google hesabıyla testçi grubuna katıl."
+    gruba_katil: "Gruba katıl →"
+    adim2: "Yukarıdaki \"Teste katıl\" düğmesiyle açılan sayfada \"Test kullanıcısı ol\" seçeneğine dokun."
+    adim3: "Birkaç dakika sonra oyunu Google Play'den normal şekilde indirebilirsin. Geri bildirimlerini Play Store'daki özel yorum alanından iletebilirsin."
+    not: "Gruba katıldığında e-posta adresin yalnızca grup sahibine ve Google Play Console'a görünür; bu sitede hiçbir bilgi toplanmaz."
+
 en:
   slogan: Projects and Hobbies
   og_locale: en_US
@@ -84,3 +97,15 @@ en:
     avrupa: "Close-up: Europe and the Caucasus"
     dunya_etiket: World map showing the countries I have visited
     avrupa_etiket: Map of Europe showing the countries I have visited
+  oyun:
+    kapali_test: In closed testing
+    yayinda: On Google Play
+    ekran_goruntusu: screenshot
+    teste_katil: Join the test
+    play_sayfasi: Google Play page
+    testci_baslik: Want to be a tester?
+    adim1: "Join the tester group with the Google account you use on Google Play."
+    gruba_katil: "Join the group →"
+    adim2: "Open \"Join the test\" above and tap \"Become a tester\"."
+    adim3: "After a few minutes you can install the game from Google Play as usual. You can send feedback through the private feedback box on its Play Store page."
+    not: "When you join the group, your email address is visible only to the group owner and Google Play Console; this site collects nothing."
