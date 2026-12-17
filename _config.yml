@@ -4,7 +4,7 @@
 title: Denizcan Özcan
 url: https://denizcanozcan.com
 # Oyunların kapalı testi için Google Grubu adresi (Oyun Geliştirme sayfasında "Gruba katıl" bağlantısı olur). Boşsa bağlantı gösterilmez.
-test_grubu: ""
+test_grubu: "https://groups.google.com/g/denizcanozcan-oyun-testcileri"
 
 lang: tr   # varsayılan dil; İngilizce sayfalar /en/ altındadır (README: "Dil desteği")
 

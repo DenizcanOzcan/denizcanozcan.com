@@ -12,32 +12,38 @@
             <div class="game-head">
 {%- if g.ikon != "" %}
               {%- assign boyut = site.data.gorseller[g.ikon] %}
-              <img class="game-icon"{% if boyut %} width="{{ boyut[0] }}" height="{{ boyut[1] }}"{% endif %} src="/assets/img/oyunlar/{{ g.ikon }}" alt="">
+              <img class="game-icon"{% if boyut %} width="{{ boyut[0] }}" height="{{ boyut[1] }}"{% endif %} src="/assets/img/oyunlar/{{ g.ikon }}" alt="{{ g.ad }} {{ o.ikon }}">
 {%- else %}
               <span class="game-icon game-icon-yok" aria-hidden="true">{{ g.ad | slice: 0 }}</span>
 {%- endif %}
               <div>
                 <h2>{{ g.ad }}</h2>
-                <span class="game-badge">{% if g.durum == "kapali_test" %}{{ o.kapali_test }}{% else %}{{ o.yayinda }}{% endif %}</span>
+                <span class="game-badge game-badge-{{ g.durum }}">{{ o[g.durum] }}</span>{% if g.tur %} <span class="game-genre">{{ g.tur[dil] }}</span>{% endif %}
               </div>
             </div>
 {%- if g.aciklama[dil] != "" %}
             <p>{{ g.aciklama[dil] }}</p>
 {%- endif %}
-{%- if g.gorseller.size > 0 %}
+{%- assign gorseller = g.gorseller %}{% if dil == "en" and g.gorseller_en %}{% assign gorseller = g.gorseller_en %}{% endif %}
+{%- if gorseller.size > 0 %}
             <div class="game-shots">
-{%- for f in g.gorseller %}
+{%- for f in gorseller %}
               {%- assign boyut = site.data.gorseller[f] %}
               <img{% if boyut %} width="{{ boyut[0] }}" height="{{ boyut[1] }}"{% endif %} src="/assets/img/oyunlar/{{ f }}" alt="{{ g.ad }}: {{ o.ekran_goruntusu }} {{ forloop.index }}" loading="lazy">
 {%- endfor %}
             </div>
 {%- endif %}
+{%- if g.durum == "yakinda" %}
+            <p class="game-note">{{ o.yakinda_not }}</p>
+{%- endif %}
+{%- unless g.durum == "yakinda" %}
             <div class="cv-actions">
 {%- if g.durum == "kapali_test" %}
               <a class="btn" href="https://play.google.com/apps/testing/{{ g.paket }}" rel="noopener">{{ o.teste_katil }}</a>
 {%- endif %}
               <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id={{ g.paket }}" rel="noopener">{{ o.play_sayfasi }}</a>
             </div>
+{%- endunless %}
           </article>
 {%- endfor %}
         </div>

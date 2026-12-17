@@ -265,3 +265,8 @@ main { flex: 1; }
 .game-shots img { flex: none; height: 220px; width: auto; border-radius: 10px; border: 1px solid var(--border); scroll-snap-align: start; }
 .tester-steps { margin: 0 0 14px; padding-left: 1.3em; display: grid; gap: 8px; }
 .tester-steps li::marker { color: var(--accent); font-weight: 600; }
+.game-badge-yakinda { color: var(--text-muted); background: var(--surface-2); }
+.game-badge-yayinda { color: #5fd08a; background: rgba(95, 208, 138, .12); }
+.game-genre { color: var(--text-muted); font-size: .85rem; margin-left: 6px; }
+.game-card .game-note { font-size: .9rem; }
+.game-card .cv-actions { margin-top: auto; }

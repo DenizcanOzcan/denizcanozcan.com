@@ -45,7 +45,10 @@ tr:
   oyun:
     kapali_test: Kapalı testte
     yayinda: Google Play'de
+    yakinda: Yakında testte
+    yakinda_not: "Bu oyunun kapalı testi henüz açılmadı; gruba katılırsan açıldığında otomatik olarak testçi olursun."
     ekran_goruntusu: ekran görüntüsü
+    ikon: simgesi
     teste_katil: Teste katıl
     play_sayfasi: Google Play sayfası
     testci_baslik: Testçi olmak ister misin?
@@ -100,7 +103,10 @@ en:
   oyun:
     kapali_test: In closed testing
     yayinda: On Google Play
+    yakinda: Testing soon
+    yakinda_not: "The closed test for this game is not open yet; if you join the group, you will become a tester automatically when it opens."
     ekran_goruntusu: screenshot
+    ikon: icon
     teste_katil: Join the test
     play_sayfasi: Google Play page
     testci_baslik: Want to be a tester?
