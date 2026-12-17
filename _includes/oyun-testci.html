@@ -1,0 +1,11 @@
+{%- comment -%} "Testçi olmak ister misin?" kutusu. Oyun listesi ve oyun detay sayfalarında ortak. {%- endcomment -%}
+{%- assign o = t.oyun -%}
+        <aside class="tester-box" id="testci-ol">
+          <h2>{{ o.testci_baslik }}</h2>
+          <ol class="tester-steps">
+            <li>{{ o.adim1 }}{% if site.test_grubu and site.test_grubu != "" %} <a href="{{ site.test_grubu }}" rel="noopener">{{ o.gruba_katil }}</a>{% endif %}</li>
+            <li>{{ o.adim2 }}</li>
+            <li>{{ o.adim3 }}</li>
+          </ol>
+          <p class="doc-note">{{ o.not }}</p>
+        </aside>
