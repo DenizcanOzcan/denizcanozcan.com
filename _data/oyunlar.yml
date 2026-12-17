@@ -78,7 +78,7 @@
   paket: com.denizcanozcan.cargojamsolver
   ad: Cargo Jam Solver
   tur: { tr: Bulmaca, en: Puzzle }
-  durum: yakinda
+  durum: kapali_test
   ikon: cjs-ikon.webp
   gorseller: [cjs-1.webp, cjs-2.webp, cjs-3.webp, cjs-4.webp]
   diller: { tr: Türkçe, en: Turkish }
