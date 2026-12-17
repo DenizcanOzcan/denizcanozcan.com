@@ -1,0 +1,80 @@
+---
+layout: default
+---
+{%- comment -%}
+  Tek bir oyunun mağaza tarzı detay sayfası. Sayfa front matter'ında "oyun: <slug>" yeterlidir;
+  içerik _data/oyunlar.yml'den gelir. Başlık ve açıklama da oradan alınır.
+{%- endcomment -%}
+{%- include dil.html -%}
+{%- assign o = t.oyun -%}
+{%- assign g = site.data.oyunlar | where: "slug", page.oyun | first -%}
+{%- assign ana = site.data.menu | where: "id", "ana" | first -%}
+{%- assign gorseller = g.gorseller %}{% if dil == "en" and g.gorseller_en %}{% assign gorseller = g.gorseller_en %}{% endif -%}
+{%- assign boyut = site.data.gorseller[g.ikon] -%}
+    <section class="app-hero">
+      <div class="container">
+        <div class="crumb"><a href="{{ ana.url[dil] }}">{{ t.yol_ana }}</a> / <a href="{{ page.ust.url }}">{{ page.ust.ad }}</a> / <a href="{{ page.liste.url }}">{{ page.liste.ad }}</a> / {{ g.ad }}</div>
+        <div class="app-head">
+          <img class="app-icon app-icon-lg"{% if boyut %} width="{{ boyut[0] }}" height="{{ boyut[1] }}"{% endif %} src="/assets/img/oyunlar/{{ g.ikon }}" alt="{{ g.ad }} {{ o.ikon }}">
+          <div class="app-head-text">
+            <h1>{{ g.ad }}</h1>
+            <p class="app-dev">{{ o.gelistirici }}</p>
+            <p class="app-short">{{ g.kisa[dil] }}</p>
+          </div>
+        </div>
+        <dl class="app-facts">
+          <div><dt>{{ o.durum }}</dt><dd><span class="game-badge game-badge-{{ g.durum }}">{{ o[g.durum] }}</span></dd></div>
+          <div><dt>{{ o.tur }}</dt><dd>{{ g.tur[dil] }}</dd></div>
+          <div><dt>{{ o.platform }}</dt><dd>Android</dd></div>
+          <div><dt>{{ o.dil }}</dt><dd>{{ g.diller[dil] }}</dd></div>
+        </dl>
+        <div class="app-actions">
+{%- if g.durum == "kapali_test" %}
+          <a class="btn" href="https://play.google.com/apps/testing/{{ g.paket }}" rel="noopener">{{ o.teste_katil }}</a>
+          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id={{ g.paket }}" rel="noopener">{{ o.play_sayfasi }}</a>
+{%- elsif g.durum == "yayinda" %}
+          <a class="btn" href="https://play.google.com/store/apps/details?id={{ g.paket }}" rel="noopener">{{ o.play_sayfasi }}</a>
+{%- else %}
+          <p class="app-soon">{{ o.yakinda_not }}</p>
+{%- endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="app-section">
+      <div class="container">
+        <h2 class="sr-only">{{ o.ekran_goruntuleri }}</h2>
+        <div class="app-shots" role="list">
+{%- for f in gorseller %}
+          {%- assign b = site.data.gorseller[f] %}
+          <button type="button" role="listitem" data-lightbox="/assets/img/oyunlar/{{ f }}" aria-label="{{ t.buyut }} {{ g.ad }}: {{ o.ekran_goruntusu }} {{ forloop.index }}"><img{% if b %} width="{{ b[0] }}" height="{{ b[1] }}"{% endif %} src="/assets/img/oyunlar/{{ f }}" alt="{{ g.ad }}: {{ o.ekran_goruntusu }} {{ forloop.index }}"{% unless forloop.first %} loading="lazy"{% endunless %}></button>
+{%- endfor %}
+        </div>
+        <p class="app-hint">{{ o.buyut_ipucu }}</p>
+
+        <div class="app-body">
+          <article class="app-about">
+            <h2>{{ o.hakkinda }}</h2>
+            {{ g.aciklama[dil] | markdownify }}
+          </article>
+          <div class="app-side">
+{% include oyun-testci.html %}
+{%- assign digerleri = site.data.oyunlar | where_exp: "x", "x.slug != g.slug" %}
+{%- if digerleri.size > 0 %}
+            <h2 class="app-side-title">{{ o.diger_oyunlar }}</h2>
+            <ul class="app-mini">
+{%- for d in digerleri %}
+              <li><a href="{{ page.liste.url }}{{ d.slug }}/"><img width="48" height="48" src="/assets/img/oyunlar/{{ d.ikon }}" alt="" loading="lazy"><span><strong>{{ d.ad }}</strong><small>{{ d.tur[dil] }}</small></span></a></li>
+{%- endfor %}
+            </ul>
+{%- endif %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lightbox lightbox-shot" role="dialog" aria-modal="true" aria-label="{{ t.gorsel_onizleme }}" aria-hidden="true">
+      <button type="button" class="lightbox-close" aria-label="{{ t.kapat }}">×</button>
+      <img alt="">
+      <p></p>
+    </div>

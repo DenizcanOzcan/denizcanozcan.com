@@ -1,59 +1,28 @@
 {%- comment -%}
-  Oyun Geliştirme sayfasının gövdesi (TR ve EN ortak). Oyunlar _data/oyunlar.yml'den,
-  testçi grubu bağlantısı _config.yml'deki test_grubu değerinden gelir.
+  Oyun Geliştirme liste sayfasının gövdesi (TR ve EN): mağaza düzeninde oyun kutucukları.
+  Her kutucuk oyunun detay sayfasına gider. Oyunlar _data/oyunlar.yml'den gelir.
 {%- endcomment -%}
 {%- include dil.html -%}
 {%- assign o = t.oyun -%}
     <section>
       <div class="container">
-        <div class="game-list">
+        <ul class="app-grid">
 {%- for g in site.data.oyunlar %}
-          <article class="game-card reveal">
-            <div class="game-head">
-{%- if g.ikon != "" %}
-              {%- assign boyut = site.data.gorseller[g.ikon] %}
-              <img class="game-icon"{% if boyut %} width="{{ boyut[0] }}" height="{{ boyut[1] }}"{% endif %} src="/assets/img/oyunlar/{{ g.ikon }}" alt="{{ g.ad }} {{ o.ikon }}">
-{%- else %}
-              <span class="game-icon game-icon-yok" aria-hidden="true">{{ g.ad | slice: 0 }}</span>
-{%- endif %}
-              <div>
-                <h2>{{ g.ad }}</h2>
-                <span class="game-badge game-badge-{{ g.durum }}">{{ o[g.durum] }}</span>{% if g.tur %} <span class="game-genre">{{ g.tur[dil] }}</span>{% endif %}
-              </div>
-            </div>
-{%- if g.aciklama[dil] != "" %}
-            <p>{{ g.aciklama[dil] }}</p>
-{%- endif %}
-{%- assign gorseller = g.gorseller %}{% if dil == "en" and g.gorseller_en %}{% assign gorseller = g.gorseller_en %}{% endif %}
-{%- if gorseller.size > 0 %}
-            <div class="game-shots">
-{%- for f in gorseller %}
-              {%- assign boyut = site.data.gorseller[f] %}
-              <img{% if boyut %} width="{{ boyut[0] }}" height="{{ boyut[1] }}"{% endif %} src="/assets/img/oyunlar/{{ f }}" alt="{{ g.ad }}: {{ o.ekran_goruntusu }} {{ forloop.index }}" loading="lazy">
+          {%- assign boyut = site.data.gorseller[g.ikon] %}
+          <li>
+            <a class="app-tile reveal" href="{{ page.url }}{{ g.slug }}/">
+              <img class="app-icon"{% if boyut %} width="{{ boyut[0] }}" height="{{ boyut[1] }}"{% endif %} src="/assets/img/oyunlar/{{ g.ikon }}" alt="">
+              <span class="app-tile-body">
+                <span class="app-name">{{ g.ad }}</span>
+                <span class="app-meta">{{ g.tur[dil] }}</span>
+                <span class="game-badge game-badge-{{ g.durum }}">{{ o[g.durum] }}</span>
+              </span>
+              <span class="app-tile-desc">{{ g.kisa[dil] }}</span>
+              <span class="app-tile-more">{{ o.incele }}</span>
+            </a>
+          </li>
 {%- endfor %}
-            </div>
-{%- endif %}
-{%- if g.durum == "yakinda" %}
-            <p class="game-note">{{ o.yakinda_not }}</p>
-{%- endif %}
-{%- unless g.durum == "yakinda" %}
-            <div class="cv-actions">
-{%- if g.durum == "kapali_test" %}
-              <a class="btn" href="https://play.google.com/apps/testing/{{ g.paket }}" rel="noopener">{{ o.teste_katil }}</a>
-{%- endif %}
-              <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id={{ g.paket }}" rel="noopener">{{ o.play_sayfasi }}</a>
-            </div>
-{%- endunless %}
-          </article>
-{%- endfor %}
-        </div>
-
-        <h2 class="section-title" id="testci-ol">{{ o.testci_baslik }}</h2>
-        <ol class="tester-steps">
-          <li>{{ o.adim1 }}{% if site.test_grubu and site.test_grubu != "" %} <a href="{{ site.test_grubu }}" rel="noopener">{{ o.gruba_katil }}</a>{% endif %}</li>
-          <li>{{ o.adim2 }}</li>
-          <li>{{ o.adim3 }}</li>
-        </ol>
-        <p class="doc-note">{{ o.not }}</p>
+        </ul>
+{% include oyun-testci.html %}
       </div>
     </section>

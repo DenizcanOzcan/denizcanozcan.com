@@ -50,11 +50,21 @@ tr:
     ekran_goruntusu: ekran görüntüsü
     ikon: simgesi
     teste_katil: Teste katıl
-    play_sayfasi: Google Play sayfası
+    play_sayfasi: Google Play'de aç
+    gelistirici: Denizcan Özcan
+    hakkinda: Bu oyun hakkında
+    ekran_goruntuleri: Ekran görüntüleri
+    tur: Tür
+    dil: Dil
+    platform: Platform
+    durum: Durum
+    diger_oyunlar: Diğer oyunlar
+    incele: "İncele →"
+    buyut_ipucu: Büyütmek için bir görüntüye dokun.
     testci_baslik: Testçi olmak ister misin?
     adim1: "Google Play'de kullandığın Google hesabıyla testçi grubuna katıl."
     gruba_katil: "Gruba katıl →"
-    adim2: "Yukarıdaki \"Teste katıl\" düğmesiyle açılan sayfada \"Test kullanıcısı ol\" seçeneğine dokun."
+    adim2: "Oyunun sayfasındaki \"Teste katıl\" düğmesine bas ve açılan sayfada \"Test kullanıcısı ol\" seçeneğine dokun."
     adim3: "Birkaç dakika sonra oyunu Google Play'den normal şekilde indirebilirsin. Geri bildirimlerini Play Store'daki özel yorum alanından iletebilirsin."
     not: "Gruba katıldığında e-posta adresin yalnızca grup sahibine ve Google Play Console'a görünür; bu sitede hiçbir bilgi toplanmaz."
 
@@ -108,10 +118,20 @@ en:
     ekran_goruntusu: screenshot
     ikon: icon
     teste_katil: Join the test
-    play_sayfasi: Google Play page
+    play_sayfasi: Open on Google Play
+    gelistirici: Denizcan Özcan
+    hakkinda: About this game
+    ekran_goruntuleri: Screenshots
+    tur: Genre
+    dil: Languages
+    platform: Platform
+    durum: Status
+    diger_oyunlar: Other games
+    incele: "View →"
+    buyut_ipucu: Tap a screenshot to enlarge it.
     testci_baslik: Want to be a tester?
     adim1: "Join the tester group with the Google account you use on Google Play."
     gruba_katil: "Join the group →"
-    adim2: "Open \"Join the test\" above and tap \"Become a tester\"."
+    adim2: "Press \"Join the test\" on the game's page and tap \"Become a tester\" on the page that opens."
     adim3: "After a few minutes you can install the game from Google Play as usual. You can send feedback through the private feedback box on its Play Store page."
     not: "When you join the group, your email address is visible only to the group owner and Google Play Console; this site collects nothing."
